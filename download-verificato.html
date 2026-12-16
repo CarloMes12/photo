@@ -20,6 +20,22 @@
 
 .step.active{animation:soft-enter .48s ease both}.step.active.leaving{animation:soft-exit .22s ease both;pointer-events:none}@keyframes soft-enter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}@keyframes soft-exit{to{opacity:0;transform:translateY(-5px)}}
 .preview img{animation:soft-enter .45s ease both}.photo-id{font-size:12px;color:#65796f;margin:-3px 0 17px;overflow-wrap:anywhere}.download-success{background:#eaf5ec;border:1px solid #cce3d1;border-radius:15px;padding:16px;margin-top:15px;color:#215943;animation:soft-enter .45s ease both}.download-success strong{display:block;font-size:17px}.download-success p{font-size:13px;margin:7px 0 0}.download-success[hidden],.photo-id[hidden]{display:none}.download-success .success-tick{display:inline-grid;place-items:center;width:38px;height:38px;background:#d5eadb;border-radius:50%;font-size:25px;margin-bottom:8px;animation:check-pop .55s ease both}.primary .loading{border-color:#ffffff66;border-top-color:#fff}
+
+/* Promemoria del pulsante blu accanto al monitor. */
+.blue-reminder{width:min(92vw,420px);border:1px solid #d5e7db;border-radius:26px;padding:29px 26px;background:#fffdf9;color:#215943;text-align:center;box-shadow:0 24px 75px #153d2b50;max-height:calc(100dvh - 28px);overflow-y:auto}
+.blue-reminder::backdrop{background:#173f3080;backdrop-filter:blur(5px)}
+.blue-reminder[open]{animation:blue-reminder-in .43s cubic-bezier(.2,.8,.2,1) both}
+.blue-reminder[open]::backdrop{animation:backdrop-in .35s ease both}
+.blue-reminder[open].closing{animation:blue-reminder-out .25s ease both}
+.blue-reminder h2{font-family:Georgia,serif;font-size:clamp(23px,5vw,30px);margin:14px 0 8px;line-height:1.2}
+.blue-reminder p{font-size:15px;margin:12px auto 18px;line-height:1.65}
+.blue-reminder .blue-illustration{width:74px;height:74px;margin:0 auto 8px;display:grid;place-items:center;background:linear-gradient(145deg,#e6f4ff,#d6e9ff);border:1px solid #b2d8fa;border-radius:22px;font-size:36px}
+.blue-reminder .blue-button-word{font-weight:850;color:#1767bd}
+.blue-reminder .reminder-next{background:#f0f8f2;border:1px solid #dbeadf;border-radius:14px;padding:12px 14px;font-size:14px;color:#3f6550;line-height:1.6;margin-bottom:19px}
+@keyframes blue-reminder-in{from{opacity:0;transform:translateY(25px) scale(.91)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes blue-reminder-out{from{opacity:1;transform:translateY(0) scale(1)}to{opacity:0;transform:translateY(12px) scale(.95)}}
+@media(prefers-reduced-motion:reduce){.blue-reminder[open],.blue-reminder[open]::backdrop,.blue-reminder[open].closing{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -56,6 +72,16 @@
 <div class="footer">CARLO.MES · VIVI LA MAGIA DEL NATALE</div>
 </main>
 <dialog class="consent-dialog" id="consent-dialog" aria-labelledby="consent-title"><div class="hero" aria-hidden="true">🎄</div><h2 id="consent-title">Ci siamo quasi!</h2><p>Per scaricare il tuo ricordo di Natale, accetta i <a href="https://carlomes12.github.io/photo/termini-privacy.html" target="_blank" rel="noopener noreferrer">Termini e condizioni</a> e conferma che utilizzerai la fotografia esclusivamente per uso personale, senza distribuirla a terzi.</p><button class="primary" id="consent-ok" type="button">Accetto e continua</button><button class="secondary" id="consent-cancel" type="button">Non ora</button></dialog>
+
+<dialog class="blue-reminder" id="blue-reminder" aria-labelledby="blue-reminder-title" aria-describedby="blue-reminder-description">
+ <div class="blue-illustration" aria-hidden="true">🔵</div>
+ <div class="pill">Un ultimo piccolo passaggio</div>
+ <h2 id="blue-reminder-title">Ricordati del pulsante blu!</h2>
+ <p id="blue-reminder-description">Ora puoi premere <strong>di nuovo il <span class="blue-button-word">pulsante blu</span></strong> che trovi tra i pulsanti accanto al monitor.</p>
+ <div class="reminder-next">✅ Dopo averlo premuto, tocca <strong>“Fatto, l’ho premuto!”</strong> qui sotto e scarica la tua fotografia.</div>
+ <button class="primary" id="blue-reminder-done" type="button">Fatto, l’ho premuto! ✓</button>
+</dialog>
+
 <script>
 'use strict';
 // Il download viene autorizzato SOLO dalla funzione server verifica-pagamento.
@@ -70,6 +96,30 @@ const statusEl=document.getElementById('status');
 const img=document.getElementById('photo');
 const downloadBtn=document.getElementById('download');
 const preview=document.querySelector('.preview');
+
+/* Il promemoria compare soltanto quando il cliente raggiunge la pagina con la foto. */
+const blueReminder=document.getElementById('blue-reminder');
+let blueReminderShown=false,blueReminderTimer=null,blueReminderClosing=false;
+function openBlueReminder(){
+ if(blueReminderShown)return;
+ blueReminderShown=true;
+ blueReminderTimer=setTimeout(()=>{
+  blueReminderTimer=null;
+  if(steps[2].classList.contains('active')&&!blueReminder.open)blueReminder.showModal();
+ },1050);
+}
+function closeBlueReminder(){
+ if(blueReminderClosing||!blueReminder.open)return;
+ blueReminderClosing=true;
+ blueReminder.classList.add('closing');
+ setTimeout(()=>{
+  blueReminder.close();blueReminder.classList.remove('closing');blueReminderClosing=false;
+  if(!downloadBtn.disabled)downloadBtn.focus();
+ },matchMedia('(prefers-reduced-motion: reduce)').matches?0:250);
+}
+document.getElementById('blue-reminder-done').addEventListener('click',closeBlueReminder);
+blueReminder.addEventListener('cancel',e=>{e.preventDefault();closeBlueReminder()});
+
 for(const event of ['contextmenu','dragstart','selectstart','copy']){
  preview.addEventListener(event,e=>e.preventDefault());
 }
@@ -116,7 +166,7 @@ async function showStep(index){
  window.scrollTo({top:0,behavior:'instant'});
  if(index===0)celebrate();
  transitioning=false;
- if(index===2)showPhoto();
+ if(index===2){showPhoto();openBlueReminder();}
 }
 function showVerification(message,state="error"){
  checkingStep.dataset.state=state;
