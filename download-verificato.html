@@ -45,6 +45,29 @@
 .device-guide li+li{margin-top:5px}
 .blue-reminder-reopen{display:block;width:100%;margin:0 0 15px;padding:11px 13px;background:#edf5ff;border:1px solid #c8dff8;color:#175ca4;border-radius:12px;font-size:13px;font-weight:750;text-align:center;transition:background .2s}
 .blue-reminder-reopen:hover{background:#e0efff}
+
+/* Guida al salvataggio sempre visibile. */
+.device-guide h2{font-family:inherit;font-size:14px;font-weight:800;line-height:1.45;color:#286c4c;margin:0 0 7px;text-align:left}
+.device-guide{margin:17px 0 0}
+.device-guide li{padding-left:2px}
+/* Invito alla recensione dopo l'avvio del download. */
+.review-dialog{width:min(92vw,420px);max-height:calc(100dvh - 28px);overflow-y:auto;border:1px solid #e8dfcb;border-radius:27px;padding:27px 24px 23px;background:radial-gradient(ellipse at 50% 0%,#fff5dc,transparent 58%),#fffdf9;color:#215943;text-align:center;box-shadow:0 24px 75px #153d2b50}
+.review-dialog::backdrop{background:#173f3080;backdrop-filter:blur(5px)}
+.review-dialog[open]{animation:dialog-in .38s cubic-bezier(.2,.8,.2,1) both}
+.review-dialog[open]::backdrop{animation:backdrop-in .38s ease both}
+.review-dialog[open].closing{animation:dialog-out .26s ease both}
+.review-dialog[open].closing::backdrop{animation:backdrop-out .26s ease both}
+.review-dialog .review-tick{width:63px;height:63px;margin:0 auto 13px;border-radius:50%;background:#e2f2e7;border:1px solid #cce5d2;color:#287a49;display:grid;place-items:center;font-size:33px;font-weight:800;animation:check-pop .6s .12s both}
+.review-dialog .review-stars{display:flex;justify-content:center;gap:4px;color:#b7882e;font-size:28px;line-height:1.2;margin:16px 0}
+.review-dialog .review-stars span{animation:review-star-in .5s both}
+.review-dialog .review-stars span:nth-child(2){animation-delay:.06s}.review-dialog .review-stars span:nth-child(3){animation-delay:.12s}.review-dialog .review-stars span:nth-child(4){animation-delay:.18s}.review-dialog .review-stars span:nth-child(5){animation-delay:.24s}
+@keyframes review-star-in{from{opacity:0;transform:translateY(7px) scale(.8)}to{opacity:1;transform:translateY(0) scale(1)}}
+.review-dialog h2{font-family:Georgia,serif;color:#215943;font-size:clamp(25px,6vw,32px);line-height:1.2;margin:10px 0}
+.review-dialog p{font-size:14px;line-height:1.6;margin:11px 0 14px}
+.review-dialog .review-cta{display:block;text-decoration:none;margin-top:8px}
+.review-dialog .review-later{display:block;border:0;background:transparent;color:#65796f;font:inherit;font-size:13px;font-weight:650;padding:11px 18px;margin:10px auto 0;border-radius:12px}
+.review-dialog .review-later:hover{background:#edf4ef;color:#215943}
+.review-dialog a:focus-visible{outline:3px solid #d8a74b;outline-offset:4px}
 </style>
 </head>
 <body>
@@ -75,12 +98,12 @@
 <div class="preview"><div class="status" id="status" role="status">Sto preparando la tua fotografia…</div><img alt="Anteprima della tua foto di Natale" id="photo" draggable="false"/></div>
 <div class="photo-id" id="photo-id" hidden></div><button class="blue-reminder-reopen" id="blue-reminder-reopen" type="button">🔵 Ricordamelo: cosa devo fare con il pulsante blu?</button><label class="consent"><input type="checkbox" id="accept-terms"><span>Scaricando la fotografia, accetto i <a href="https://carlomes12.github.io/photo/termini-privacy.html" target="_blank" rel="noopener noreferrer">Termini e condizioni</a> e mi impegno a utilizzarla esclusivamente per uso personale, senza condividerla o distribuirla a terzi.</span></label>
 <button class="primary" disabled="" id="download" type="button">↓   Scarica la fotografia</button>
-<div class="download-success" id="download-success" role="status" hidden><span class="success-tick" aria-hidden="true">✓</span><strong>Download avviato!</strong><p id="device-success">Controlla i download del tuo dispositivo per ritrovare la fotografia.</p><p>Buon Natale da Carlo.Mes! 🎄</p></div><details class="device-guide" id="device-guide"><summary id="device-title">Dove ritrovo la fotografia?</summary><p id="device-intro"></p><ol id="device-steps"></ol></details><a class="secondary review-link" href="https://carlomes12.github.io/photo/recensioni.html" target="_blank" rel="noopener noreferrer">⭐ Lascia una recensione</a>
+<div class="download-success" id="download-success" role="status" hidden><span class="success-tick" aria-hidden="true">✓</span><strong>Download avviato!</strong><p id="device-success">Controlla i download del tuo dispositivo per ritrovare la fotografia.</p><p>Buon Natale da Carlo.Mes! 🎄</p></div><section class="device-guide" id="device-guide" aria-labelledby="device-title"><h2 id="device-title">Dove ritrovo la fotografia?</h2><p id="device-intro"></p><ol id="device-steps"></ol></section><a class="secondary review-link" href="https://carlomes12.github.io/photo/recensioni.html" target="_blank" rel="noopener noreferrer">⭐ Lascia una recensione</a>
 <p class="small">Se il collegamento temporaneo scade, il sistema proverà a rinnovarlo automaticamente per la stessa fotografia acquistata.</p>
 </section>
 <div class="footer">CARLO.MES · VIVI LA MAGIA DEL NATALE</div>
 </main>
-<dialog class="consent-dialog" id="consent-dialog" aria-labelledby="consent-title"><div class="hero" aria-hidden="true">🎄</div><h2 id="consent-title">Ci siamo quasi!</h2><p>Per scaricare il tuo ricordo di Natale, accetta i <a href="https://carlomes12.github.io/photo/termini-privacy.html" target="_blank" rel="noopener noreferrer">Termini e condizioni</a> e conferma che utilizzerai la fotografia esclusivamente per uso personale, senza distribuirla a terzi.</p><button class="primary" id="consent-ok" type="button">Accetto e continua</button><button class="secondary" id="consent-cancel" type="button">Non ora</button></dialog>
+<dialog class="consent-dialog" id="consent-dialog" aria-labelledby="consent-title"><div class="hero" aria-hidden="true">🎄</div><h2 id="consent-title">Ci siamo quasi!</h2><p>Per scaricare il tuo ricordo di Natale, accetta i <a href="https://carlomes12.github.io/photo/termini-privacy.html" target="_blank" rel="noopener noreferrer">Termini e condizioni</a> e conferma che utilizzerai la fotografia esclusivamente per uso personale, senza distribuirla a terzi.</p><button class="primary" id="consent-ok" type="button">Accetto e scarico la fotografia</button><button class="secondary" id="consent-cancel" type="button">Non ora</button></dialog>
 
 <dialog class="blue-reminder" id="blue-reminder" aria-labelledby="blue-reminder-title" aria-describedby="blue-reminder-description">
  <div class="blue-illustration" aria-hidden="true">🔵</div>
@@ -91,6 +114,15 @@
  <button class="primary" id="blue-reminder-done" type="button">Fatto, l’ho premuto! ✓</button>
 </dialog>
 
+<dialog class="review-dialog" id="review-dialog" aria-labelledby="review-title" aria-describedby="review-description">
+ <div class="review-tick" aria-hidden="true">✓</div>
+ <h2 id="review-title">Un ricordo di Natale tutto per te!</h2>
+ <p id="review-description">Il download della tua fotografia è stato avviato. Speriamo che questo piccolo ricordo ti faccia sorridere ogni volta che lo riguarderai!</p>
+ <div class="review-stars" aria-hidden="true"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+ <p>Ti è piaciuta l’esperienza? Raccontaci com’è andata: la tua opinione è importante per noi. 🎄</p>
+ <a class="primary review-cta" id="review-dialog-link" href="https://carlomes12.github.io/photo/recensioni.html" target="_blank" rel="noopener noreferrer">Lascia una recensione</a>
+ <button class="review-later" id="review-later" type="button">Non ora</button>
+</dialog>
 <script>
 'use strict';
 // Il download viene autorizzato SOLO dalla funzione server verifica-pagamento.
@@ -175,7 +207,8 @@ function closeConsent(accepted){
  closingConsent=true;
  if(accepted)lockAcceptance();
  consentDialog.classList.add('closing');
- setTimeout(()=>{consentDialog.close();consentDialog.classList.remove('closing');closingConsent=false;downloadBtn.focus();},matchMedia('(prefers-reduced-motion: reduce)').matches?0:270);
+ setTimeout(()=>{consentDialog.close();consentDialog.classList.remove('closing');closingConsent=false;if(!downloadBtn.disabled)downloadBtn.focus();},matchMedia('(prefers-reduced-motion: reduce)').matches?0:270);
+ if(accepted)downloadPhoto();
 }
 document.getElementById('consent-ok').addEventListener('click',()=>closeConsent(true));
 document.getElementById('consent-cancel').addEventListener('click',()=>closeConsent(false));
@@ -270,7 +303,30 @@ document.getElementById('show-photo').addEventListener('click',()=>showStep(2));
 verifyRetry.addEventListener('click',async()=>{if(await verifyPayment({showLoading:true}))showStep(0);});
 let downloading=false;
 const downloadSuccess=document.getElementById('download-success');
-downloadBtn.addEventListener('click',async()=>{
+const reviewDialog=document.getElementById('review-dialog');
+let reviewScheduled=false,reviewClosing=false;
+function scheduleReview(){
+ if(reviewScheduled)return;
+ reviewScheduled=true;
+ function openWhenReady(){
+  if(!steps[2].classList.contains('active'))return;
+  if(blueReminder.open||consentDialog.open||downloading){setTimeout(openWhenReady,250);return;}
+  if(!reviewDialog.open)reviewDialog.showModal();
+ }
+ setTimeout(openWhenReady,2000);
+}
+function closeReview(){
+ if(reviewClosing||!reviewDialog.open)return;
+ reviewClosing=true;reviewDialog.classList.add('closing');
+ setTimeout(()=>{
+  reviewDialog.close();reviewDialog.classList.remove('closing');reviewClosing=false;
+  if(!downloadBtn.disabled)downloadBtn.focus({preventScroll:true});
+ },matchMedia('(prefers-reduced-motion: reduce)').matches?0:270);
+}
+document.getElementById('review-later').addEventListener('click',closeReview);
+document.getElementById('review-dialog-link').addEventListener('click',closeReview);
+reviewDialog.addEventListener('cancel',e=>{e.preventDefault();closeReview();});
+async function downloadPhoto(){
  if(downloading||!verified)return;
  if(!acceptTerms.checked){consentDialog.showModal();return;}
  downloading=true;downloadSuccess.hidden=true;downloadBtn.disabled=true;downloadBtn.setAttribute('aria-busy','true');downloadBtn.innerHTML='<span class="loading" aria-hidden="true"></span>Preparo il download…';
@@ -288,10 +344,12 @@ downloadBtn.addEventListener('click',async()=>{
   link.download=verified.photo_id||'Foto_Magica.jpg';
   document.body.appendChild(link);link.click();link.remove();
   statusEl.hidden=true;downloadSuccess.hidden=false;
+  scheduleReview();
   setTimeout(()=>URL.revokeObjectURL(url),30000);
  }catch(error){statusEl.hidden=false;statusEl.textContent=error.message+' Riprova o ricarica questa pagina.';}
  finally{downloading=false;downloadBtn.removeAttribute('aria-busy');downloadBtn.disabled=false;downloadBtn.innerHTML='↓ &nbsp; Scarica la fotografia';}
-});
+}
+downloadBtn.addEventListener('click',downloadPhoto);
 verifyPayment({showLoading:true}).then(ok=>{if(ok)showStep(0);});
 </script>
 </body>
