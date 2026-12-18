@@ -37,6 +37,15 @@ h1 span{display:block;color:#a77b38;font-size:.73em;font-style:italic;letter-spa
 .footer{color:#e1e9db;font-size:12px;line-height:1.6;margin:22px 0 0}
 @media(max-width:390px){.brand{font-size:10px}.card{padding-left:22px;padding-right:22px}.crest{width:64px;height:64px;margin-bottom:18px}.crest .star{font-size:35px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}.snow{display:none}}
+
+.actions{display:grid;gap:12px;margin:20px auto 0}
+.action{display:block;width:100%;border:1px solid #e8cf95;border-radius:15px;padding:15px 18px;font:inherit;font-weight:750;text-decoration:none;text-align:center;cursor:pointer;transition:transform .2s,filter .2s;line-height:1.35}
+.action:hover{transform:translateY(-2px);filter:brightness(1.04)}
+.action:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.action-main{background:linear-gradient(135deg,#f5e4bd,#e4c487);color:#254b39;box-shadow:0 6px 22px #061b1840}
+.action-alt{background:#ffffff10;color:#fff4d8;border-color:#e5c27b80}
+.action:disabled{opacity:.55;cursor:wait}
+.action-status{color:#f3e5c6;font-size:13px;margin:10px 0 0;line-height:1.5}
 </style>
 </head>
 <body>
@@ -57,8 +66,9 @@ h1 span{display:block;color:#a77b38;font-size:.73em;font-style:italic;letter-spa
 <div class="signature">Carlo.Mes</div>
 <div class="year">Natale 2026</div>
 </article>
-<p class="footer">La magia più bella è quella che rimane nei nostri ricordi.</p>
+<div class="actions"><button type="button" class="action action-main" id="download-card">↓ Scarica il biglietto per me</button><a class="action action-alt" href="biglietto-personalizzato.html">🎁 Crea un biglietto di auguri personalizzato per qualcun altro</a></div><p class="action-status" id="download-status" role="status" hidden></p><p class="footer">La magia più bella è quella che rimane nei nostri ricordi.</p>
 </main>
+<script src="biglietti-png.js"></script>
 <script>
 const snow=document.getElementById('snow');
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
@@ -75,6 +85,18 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
  }
  snow.append(frag);
 }
+
+const downloadButton=document.getElementById('download-card');
+const downloadStatus=document.getElementById('download-status');
+downloadButton.addEventListener('click',()=>{
+ downloadStatus.hidden=false;
+ try{
+  const c=document.createElement('canvas');
+  CarloMesBiglietti.render(c);
+  CarloMesBiglietti.download(c,CarloMesBiglietti.filename());
+  downloadStatus.textContent='Download avviato! Cerca il biglietto PNG tra i download del tuo dispositivo.';
+ }catch(error){downloadStatus.textContent='Non è stato possibile scaricare il biglietto. Ricarica la pagina e riprova.';}
+});
 </script>
 </body>
 </html>
