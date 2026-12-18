@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#123c30">
+<meta name="theme-color" content="#e6f3e8">
 <title>Un augurio speciale · Carlo.Mes Natale 2026</title>
 <style>
 :root{color-scheme:light;--green:#123d30;--gold:#e5c27b;--cream:#fffaf0;--ink:#385748}
@@ -46,10 +46,33 @@ h1 span{display:block;color:#a77b38;font-size:.73em;font-style:italic;letter-spa
 .action-alt{background:#ffffff10;color:#fff4d8;border-color:#e5c27b80}
 .action:disabled{opacity:.55;cursor:wait}
 .action-status{color:#f3e5c6;font-size:13px;margin:10px 0 0;line-height:1.5}
+
+/* Sfondo coordinato con la pagina fotografica Carlo.Mes. */
+body{background:radial-gradient(ellipse at 12% 0%,#fff 0%,transparent 47%),radial-gradient(ellipse at 92% 8%,#f2faf2 0%,transparent 43%),linear-gradient(155deg,#eff9ef,#dbeee1);background-attachment:fixed}
+.glow{background:radial-gradient(ellipse at 50% 30%,#ffffff66,transparent 65%)}
+.flake{background:#fff;box-shadow:0 0 7px #83b39945}
+.brand{color:#527a61}
+.footer{color:#526f5b}
+.action-alt{background:#f8fcf8;color:#277249;border-color:#bbd7c2;box-shadow:0 4px 14px #20492b08}
+.action-alt:hover{background:#edf7ef}
+.action:focus-visible{outline-color:#498b64}
+.action-status{color:#42644f}
+.back{color:#2d6b44}
+.gift-scene{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.gift-ornament{position:absolute;opacity:.53;filter:drop-shadow(0 8px 10px #4b75551a);animation:gift-float 9s ease-in-out infinite;user-select:none;line-height:1}
+.gift-ornament:nth-child(1){top:9%;left:5%;font-size:clamp(34px,4vw,56px)}
+.gift-ornament:nth-child(2){top:19%;right:6%;font-size:clamp(30px,3.8vw,45px);animation-delay:-3s}
+.gift-ornament:nth-child(3){bottom:9%;left:4%;font-size:clamp(34px,4vw,57px);animation-delay:-5s}
+.gift-ornament:nth-child(4){bottom:12%;right:5%;font-size:clamp(34px,4vw,60px);animation-delay:-1s}
+.gift-ornament:nth-child(5){top:54%;left:2%;font-size:28px;animation-delay:-4s}
+.gift-ornament:nth-child(6){top:58%;right:3%;font-size:30px;animation-delay:-6s}
+@keyframes gift-float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-15px) rotate(4deg)}}
+@media(max-width:700px){.gift-ornament{opacity:.36}.gift-ornament:nth-child(odd){left:-12px}.gift-ornament:nth-child(even){right:-12px}}
+@media(prefers-reduced-motion:reduce){.gift-ornament,.glow{animation:none!important}}
 </style>
 </head>
 <body>
-<div class="glow" aria-hidden="true"></div><div class="snow" id="snow" aria-hidden="true"></div>
+<div class="gift-scene" aria-hidden="true"><span class="gift-ornament">🎄</span><span class="gift-ornament">🦌</span><span class="gift-ornament">⛄</span><span class="gift-ornament">🎅</span><span class="gift-ornament">❄️</span><span class="gift-ornament">✨</span></div><div class="glow" aria-hidden="true"></div><div class="snow" id="snow" aria-hidden="true"></div>
 <main class="wrap">
 <div class="brand">Carlo.Mes · Natale 2026</div>
 <article class="card" aria-labelledby="greeting">
