@@ -85,6 +85,12 @@ body{background:radial-gradient(ellipse at 12% 0%,#fff 0%,transparent 47%),radia
 @keyframes gift-float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-15px) rotate(4deg)}}
 @media(max-width:700px){.gift-ornament{opacity:.36}.gift-ornament:nth-child(odd){left:-12px}.gift-ornament:nth-child(even){right:-12px}}
 @media(prefers-reduced-motion:reduce){.gift-ornament,.glow{animation:none!important}}
+
+.next-field:not([hidden]),.preview-wrap:not([hidden]),#result-actions:not([hidden]){animation:arrival .45s cubic-bezier(.2,.8,.2,1) both}
+.field input[readonly]{background:#edf5ee;border-color:#cdded1;color:#3e6850}
+.edit-card{box-shadow:none;padding:12px 15px}
+.preview-title:focus{outline:none}
+@media(prefers-reduced-motion:reduce){.next-field,.preview-wrap,#result-actions{animation:none!important}}
 </style>
 </head>
 <body>
@@ -97,17 +103,19 @@ body{background:radial-gradient(ellipse at 12% 0%,#fff 0%,transparent 47%),radia
 <p class="intro">Un piccolo pensiero per una persona speciale. Personalizza il biglietto con i vostri nomi e scaricalo come immagine.</p>
 <form id="greeting-form" novalidate>
 <div class="fields">
-<div class="field"><label for="recipient">A chi vuoi augurare buon Natale?</label><input id="recipient" name="destinatario" type="text" maxlength="60" placeholder="Nome del destinatario" required></div>
-<div class="field"><label for="sender">Da parte di chi?</label><input id="sender" name="mittente" type="text" maxlength="60" placeholder="Il tuo nome" autocomplete="given-name" required></div>
+<div class="field" id="recipient-field"><label for="recipient">A chi vuoi augurare buon Natale?</label><input id="recipient" name="destinatario" type="text" maxlength="60" placeholder="Nome del destinatario" required></div>
+<div class="field next-field" id="sender-field" hidden><label for="sender">Da parte di chi?</label><input id="sender" name="mittente" type="text" maxlength="60" placeholder="Il tuo nome" autocomplete="given-name" required disabled></div>
 </div>
-<div class="preview-wrap" id="preview-wrap" hidden><div class="preview-title">Anteprima del biglietto</div><canvas id="card-preview" role="img" aria-label="Anteprima del biglietto personalizzato"></canvas></div>
-<div class="actions"><button class="action action-main" id="save-card" type="submit">↓ Scarica immagine PNG</button></div>
 <p class="action-status" id="form-status" role="status" hidden></p>
+<div class="actions"><button class="action action-main" id="confirm-card" type="submit">Conferma →</button></div>
+<div class="preview-wrap" id="preview-wrap" hidden><div class="preview-title" id="preview-title" tabindex="-1">Il tuo biglietto è pronto!</div><canvas id="card-preview" role="img" aria-label="Biglietto personalizzato"></canvas></div>
+<div class="actions" id="result-actions" hidden><button class="action action-main" id="save-card" type="button">↓ Scarica immagine PNG</button><button class="action action-alt edit-card" id="edit-card" type="button">Modifica i nomi</button></div>
+<p class="action-status" id="download-status" role="status" hidden></p>
 </form>
 </section>
 <a class="back" href="biglietto.html">← Torna al biglietto Carlo.Mes</a>
 </main>
-<script src="biglietti-png.js"></script>
+<script src="biglietti-png.js?v=3"></script>
 <script>
 
 const snow=document.getElementById('snow');
@@ -126,30 +134,50 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
  snow.append(frag);
 }
 
-const form=document.getElementById('greeting-form');
-const recipient=document.getElementById('recipient'),sender=document.getElementById('sender');
-const preview=document.getElementById('card-preview'),previewWrap=document.getElementById('preview-wrap');
-const statusBox=document.getElementById('form-status');
+const $=id=>document.getElementById(id);
+const form=$('greeting-form'),recipient=$('recipient'),sender=$('sender');
+const senderField=$('sender-field'),confirmButton=$('confirm-card');
+const preview=$('card-preview'),previewWrap=$('preview-wrap'),resultActions=$('result-actions');
+const statusBox=$('form-status'),downloadStatus=$('download-status');
+let stage=0,generated=null;
+function status(message){statusBox.textContent=message;statusBox.hidden=!message;}
 function values(){return {to:CarloMesBiglietti.normalizeName(recipient.value),from:CarloMesBiglietti.normalizeName(sender.value),date:new Date()};}
-function updatePreview(){
- try{
-  const opts=values();
-  previewWrap.hidden=!(opts.to&&opts.from);
-  if(!previewWrap.hidden){CarloMesBiglietti.render(preview,opts);preview.setAttribute('aria-label','Biglietto per '+opts.to+', da parte di '+opts.from+', '+CarloMesBiglietti.stamp(opts.date));}
-  statusBox.hidden=true;
- }catch(error){statusBox.hidden=false;statusBox.textContent='Non riesco a preparare l’anteprima. Ricarica la pagina.';}
-}
-recipient.addEventListener('input',updatePreview);sender.addEventListener('input',updatePreview);
 form.addEventListener('submit',e=>{
- e.preventDefault();statusBox.hidden=false;
+ e.preventDefault();
+ if(stage===2)return;
+ status('');
  try{
+  if(stage===0){
+   const to=CarloMesBiglietti.normalizeName(recipient.value);
+   if(!to){status('Inserisci il nome della persona a cui vuoi dedicare il biglietto.');recipient.focus();return;}
+   recipient.value=to;recipient.readOnly=true;
+   senderField.hidden=false;sender.disabled=false;
+   stage=1;confirmButton.textContent='Conferma e genera ✨';
+   sender.focus();
+   return;
+  }
   const opts=values();
-  if(!opts.to||!opts.from){statusBox.textContent='Inserisci entrambi i nomi per creare il biglietto.';(!opts.to?recipient:sender).focus();return;}
-  CarloMesBiglietti.render(preview,opts);previewWrap.hidden=false;
-  preview.setAttribute('aria-label','Biglietto per '+opts.to+', da parte di '+opts.from+', '+CarloMesBiglietti.stamp(opts.date));
-  CarloMesBiglietti.download(preview,CarloMesBiglietti.filename(opts.to));
-  statusBox.textContent='Download avviato! Il biglietto PNG è pronto per essere inviato alla persona che hai scelto.';
- }catch(error){statusBox.textContent='Non è stato possibile scaricare il biglietto. Ricarica la pagina e riprova.';}
+  if(!opts.to||!opts.from){status('Inserisci il tuo nome per firmare il biglietto.');sender.focus();return;}
+  CarloMesBiglietti.render(preview,opts);
+  preview.setAttribute('aria-label','Biglietto per '+opts.to+', da parte di '+opts.from+', '+CarloMesBiglietti.stamp(opts.date)+'. Creato con Carlo.Mes.');
+  generated=opts;stage=2;sender.value=opts.from;sender.readOnly=true;
+  confirmButton.hidden=true;previewWrap.hidden=false;resultActions.hidden=false;
+  $('preview-title').focus({preventScroll:true});
+  previewWrap.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+ }catch(error){status('Non è stato possibile generare il biglietto. Ricarica la pagina e riprova.');}
+});
+$('save-card').addEventListener('click',()=>{
+ if(stage!==2||!generated)return;
+ downloadStatus.hidden=false;
+ try{
+  CarloMesBiglietti.download(preview,CarloMesBiglietti.filename(generated.to));
+  downloadStatus.textContent='Download avviato! Il biglietto PNG è pronto per essere inviato alla persona che hai scelto.';
+ }catch(error){downloadStatus.textContent='Non è stato possibile scaricare il biglietto. Riprova.';}
+});
+$('edit-card').addEventListener('click',()=>{
+ stage=0;generated=null;recipient.readOnly=false;sender.readOnly=false;sender.disabled=true;senderField.hidden=true;
+ previewWrap.hidden=true;resultActions.hidden=true;downloadStatus.hidden=true;
+ confirmButton.hidden=false;confirmButton.textContent='Conferma →';status('');recipient.focus();
 });
 </script>
 </body>
