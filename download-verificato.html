@@ -68,6 +68,13 @@
 .review-dialog .review-later{display:block;border:0;background:transparent;color:#65796f;font:inherit;font-size:13px;font-weight:650;padding:11px 18px;margin:10px auto 0;border-radius:12px}
 .review-dialog .review-later:hover{background:#edf4ef;color:#215943}
 .review-dialog a:focus-visible{outline:3px solid #d8a74b;outline-offset:4px}
+
+/* Biglietto di auguri gratuito. */
+.greeting-link{display:block;text-decoration:none;margin-top:12px;color:#84612e;border-color:#e5d5b5;background:linear-gradient(120deg,#fffaf0,#fff5de)}
+.greeting-link:hover{background:#fff0d4}
+.greeting-dialog{background:radial-gradient(ellipse at 50% 0%,#ffedc5,transparent 58%),#fffdf9;border-color:#e4cfaa}
+.greeting-dialog .gift-icon{display:grid;place-items:center;width:75px;height:75px;margin:0 auto 15px;border-radius:22px;border:1px solid #e8cf99;background:#fff2d6;font-size:39px;animation:check-pop .6s .12s both}
+.greeting-dialog .gift-cta{background:linear-gradient(125deg,#986b2e,#b38a47);box-shadow:0 7px 20px #9f783b28;color:#fff}
 </style>
 </head>
 <body>
@@ -98,7 +105,7 @@
 <div class="preview"><div class="status" id="status" role="status">Sto preparando la tua fotografia…</div><img alt="Anteprima della tua foto di Natale" id="photo" draggable="false"/></div>
 <div class="photo-id" id="photo-id" hidden></div><button class="blue-reminder-reopen" id="blue-reminder-reopen" type="button">🔵 Ricordamelo: cosa devo fare con il pulsante blu?</button><label class="consent"><input type="checkbox" id="accept-terms"><span>Scaricando la fotografia, accetto i <a href="https://carlomes12.github.io/photo/termini-privacy.html" target="_blank" rel="noopener noreferrer">Termini e condizioni</a> e mi impegno a utilizzarla esclusivamente per uso personale, senza condividerla o distribuirla a terzi.</span></label>
 <button class="primary" disabled="" id="download" type="button">↓   Scarica la fotografia</button>
-<div class="download-success" id="download-success" role="status" hidden><span class="success-tick" aria-hidden="true">✓</span><strong>Download avviato!</strong><p id="device-success">Controlla i download del tuo dispositivo per ritrovare la fotografia.</p><p>Buon Natale da Carlo.Mes! 🎄</p></div><section class="device-guide" id="device-guide" aria-labelledby="device-title"><h2 id="device-title">Dove ritrovo la fotografia?</h2><p id="device-intro"></p><ol id="device-steps"></ol></section><a class="secondary review-link" href="https://carlomes12.github.io/photo/recensioni.html" target="_blank" rel="noopener noreferrer">⭐ Lascia una recensione</a>
+<div class="download-success" id="download-success" role="status" hidden><span class="success-tick" aria-hidden="true">✓</span><strong>Download avviato!</strong><p id="device-success">Controlla i download del tuo dispositivo per ritrovare la fotografia.</p><p>Buon Natale da Carlo.Mes! 🎄</p></div><section class="device-guide" id="device-guide" aria-labelledby="device-title"><h2 id="device-title">Dove ritrovo la fotografia?</h2><p id="device-intro"></p><ol id="device-steps"></ol></section><a class="secondary review-link" href="https://carlomes12.github.io/photo/recensioni.html" target="_blank" rel="noopener noreferrer">⭐ Lascia una recensione</a><a class="secondary greeting-link" id="greeting-page-link" href="biglietto.html" target="_blank" rel="noopener noreferrer">🎁 Apri il tuo biglietto di auguri</a>
 <p class="small">Se il collegamento temporaneo scade, il sistema proverà a rinnovarlo automaticamente per la stessa fotografia acquistata.</p>
 </section>
 <div class="footer">CARLO.MES · VIVI LA MAGIA DEL NATALE</div>
@@ -122,6 +129,13 @@
  <p>Ti è piaciuta l’esperienza? Raccontaci com’è andata: la tua opinione è importante per noi. 🎄</p>
  <a class="primary review-cta" id="review-dialog-link" href="https://carlomes12.github.io/photo/recensioni.html" target="_blank" rel="noopener noreferrer">Lascia una recensione</a>
  <button class="review-later" id="review-later" type="button">Non ora</button>
+</dialog>
+<dialog class="review-dialog greeting-dialog" id="greeting-dialog" aria-labelledby="greeting-title" aria-describedby="greeting-description">
+ <div class="gift-icon" aria-hidden="true">🎁</div>
+ <h2 id="greeting-title">Un ultimo pensiero per te</h2>
+ <p id="greeting-description">Prima di salutarci, abbiamo preparato un piccolo regalo: un biglietto di auguri natalizio da parte di Carlo.Mes. È tutto tuo, gratuitamente. Buon Natale!</p>
+ <a class="primary review-cta gift-cta" id="greeting-open" href="biglietto.html" target="_blank" rel="noopener noreferrer">Apri il mio biglietto</a>
+ <button class="review-later" id="greeting-later" type="button">Non ora</button>
 </dialog>
 <script>
 'use strict';
@@ -305,6 +319,29 @@ let downloading=false;
 const downloadSuccess=document.getElementById('download-success');
 const reviewDialog=document.getElementById('review-dialog');
 let reviewScheduled=false,reviewClosing=false;
+const greetingDialog=document.getElementById('greeting-dialog');
+let greetingScheduled=false,greetingClosing=false;
+function scheduleGreeting(){
+ if(greetingScheduled)return;
+ greetingScheduled=true;
+ function openWhenReady(){
+  if(!steps[2].classList.contains('active'))return;
+  if(reviewDialog.open||blueReminder.open||consentDialog.open||downloading){setTimeout(openWhenReady,250);return;}
+  if(!greetingDialog.open)greetingDialog.showModal();
+ }
+ setTimeout(openWhenReady,1000);
+}
+function closeGreeting(){
+ if(greetingClosing||!greetingDialog.open)return;
+ greetingClosing=true;greetingDialog.classList.add('closing');
+ setTimeout(()=>{
+  greetingDialog.close();greetingDialog.classList.remove('closing');greetingClosing=false;
+  if(!downloadBtn.disabled)downloadBtn.focus({preventScroll:true});
+ },matchMedia('(prefers-reduced-motion: reduce)').matches?0:270);
+}
+document.getElementById('greeting-later').addEventListener('click',closeGreeting);
+document.getElementById('greeting-open').addEventListener('click',closeGreeting);
+greetingDialog.addEventListener('cancel',e=>{e.preventDefault();closeGreeting();});
 function scheduleReview(){
  if(reviewScheduled)return;
  reviewScheduled=true;
@@ -320,6 +357,7 @@ function closeReview(){
  reviewClosing=true;reviewDialog.classList.add('closing');
  setTimeout(()=>{
   reviewDialog.close();reviewDialog.classList.remove('closing');reviewClosing=false;
+  scheduleGreeting();
   if(!downloadBtn.disabled)downloadBtn.focus({preventScroll:true});
  },matchMedia('(prefers-reduced-motion: reduce)').matches?0:270);
 }
