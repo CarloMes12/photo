@@ -36,6 +36,7 @@ function render(canvas,opts={}){
  for(const [x,y,dx,dy] of [[22,22,1,1],[W-22,22,-1,1],[22,H-22,1,-1],[W-22,H-22,-1,-1]]){
   c.beginPath();c.moveTo(x,y+dy*54);c.lineTo(x,y+dy*9);c.quadraticCurveTo(x,y,x+dx*9,y);c.lineTo(x+dx*54,y);c.stroke();
  }
+ if(personal)line(c,'CARLO.MES · NATALE 2026',32,11,'#986a32','700','system-ui, sans-serif');
  const yCrest=88;
  c.fillStyle='#f9eccb';c.strokeStyle='#d6b97b';c.lineWidth=1;c.beginPath();c.arc(W/2,yCrest,39,0,Math.PI*2);c.fill();c.stroke();star(c,W/2,yCrest,23,'#a8792f');
  line(c,'UN AUGURIO SPECIALE PER TE',150,12,'#986a32','700','system-ui, sans-serif');
