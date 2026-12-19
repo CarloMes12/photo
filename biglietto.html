@@ -69,13 +69,59 @@ body{background:radial-gradient(ellipse at 12% 0%,#fff 0%,transparent 47%),radia
 @keyframes gift-float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-15px) rotate(4deg)}}
 @media(max-width:700px){.gift-ornament{opacity:.36}.gift-ornament:nth-child(odd){left:-12px}.gift-ornament:nth-child(even){right:-12px}}
 @media(prefers-reduced-motion:reduce){.gift-ornament,.glow{animation:none!important}}
+
+[hidden]{display:none!important}
+.style-pick{border:0;margin:18px 0 0;padding:0;text-align:left;min-width:0}
+.style-pick legend{font-size:14px;font-weight:750;color:#214b38;margin-bottom:9px}
+.style-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.style-choice{position:relative;display:grid;place-items:center;gap:7px;min-width:0;border:1px solid #d5e0d5;border-radius:13px;background:#fffdf9;padding:12px 5px;text-align:center;cursor:pointer;font-size:12px;font-weight:700;color:#355944;line-height:1.35}
+.style-choice input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.style-choice:has(input:checked){outline:2px solid #37815a;border-color:#37815a;background:#edf6ef}
+.style-choice:has(input:focus-visible){outline:3px solid #498b64;outline-offset:3px}
+.style-choice:has(input:disabled){cursor:default}
+.style-choice:has(input:disabled) input{cursor:default}
+.style-swatch{display:block;width:40px;height:40px;border-radius:50%;border:1px solid #0001}
+.style-swatch.green{background:linear-gradient(135deg,#214b38 50%,#d4b474 50%)}
+.style-swatch.red{background:linear-gradient(135deg,#852c3b 50%,#e0ad74 50%)}
+.style-swatch.blue{background:linear-gradient(135deg,#234b6c 50%,#b4d7e8 50%)}
+.envelope-stage{padding:38px 12px 24px;text-align:center}
+.envelope-visual{position:relative;width:min(78%,302px);aspect-ratio:1.57;margin:42px auto 28px;border-radius:13px;background:#d9bd82;perspective:900px;box-shadow:0 12px 30px #5c754128}
+.envelope-letter{position:absolute;inset:9px 14px 5px;border:1px solid #c5a167;border-radius:9px;background:linear-gradient(145deg,#fffaf0,#f6ebcc);display:grid;place-items:center;color:#a77935;font-size:48px;transform:translateY(0);transition:transform .65s .22s}
+.envelope-front{position:absolute;inset:0;border-radius:13px;background:linear-gradient(150deg,#ebd6a5,#c5a062);clip-path:polygon(0 0,50% 49%,100% 0,100% 100%,0 100%);z-index:2}
+.envelope-flap{position:absolute;inset:0;z-index:3;transform-origin:top;transition:transform .55s;backface-visibility:visible}
+.envelope-flap::before{content:"";position:absolute;inset:0;background:linear-gradient(155deg,#f3dfb2,#d1ad71);clip-path:polygon(0 0,100% 0,50% 60%);border-radius:13px}
+.envelope-seal{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);z-index:4;width:43px;height:43px;border-radius:50%;display:grid;place-items:center;background:#8b343e;color:#ffe4aa;border:2px solid #bd7d69;box-shadow:0 3px 6px #432b2540;font-size:24px;transition:opacity .2s}
+.envelope-stage.opening .envelope-flap{transform:rotateX(165deg);z-index:1}
+.envelope-stage.opening .envelope-seal{opacity:0}
+.envelope-stage.opening .envelope-letter{transform:translateY(-42%)}
+.envelope-caption{color:#59745e;font-size:15px;line-height:1.5;margin:10px 0 20px}
+.share-fallback{display:block;font-size:14px;color:#287a49;text-decoration:underline;margin:10px 0;text-align:center}
+@media(prefers-reduced-motion:reduce){.envelope-flap,.envelope-letter,.envelope-seal{transition:none!important}}
+
+#original-result:not([hidden]){animation:arrival .7s ease both}
+#original-result .style-pick{margin:20px auto 0}
+.card[data-theme=red]{background:radial-gradient(ellipse at 50% 0%,#fce7d7,transparent 58%),#fff7f3;border-color:#c69b76}
+.card[data-theme=red]::before,.card[data-theme=red] .corner{border-color:#b47c55}
+.card[data-theme=red] h1,.card[data-theme=red] .wish,.card[data-theme=red] .signature{color:#852c3b}
+.card[data-theme=red] h1 span,.card[data-theme=red] .kicker,.card[data-theme=red] .year{color:#a76a37}
+.card[data-theme=red] .message{color:#69474a}
+.card[data-theme=red] .crest{background:#f9e3cd;border-color:#d6ac85;color:#a87040}
+.card[data-theme=blue]{background:radial-gradient(ellipse at 50% 0%,#dfeff9,transparent 58%),#f4faff;border-color:#9bbdce}
+.card[data-theme=blue]::before,.card[data-theme=blue] .corner{border-color:#729eaf}
+.card[data-theme=blue] h1,.card[data-theme=blue] .wish,.card[data-theme=blue] .signature{color:#234b6c}
+.card[data-theme=blue] h1 span,.card[data-theme=blue] .kicker,.card[data-theme=blue] .year{color:#547f99}
+.card[data-theme=blue] .message{color:#476476}
+.card[data-theme=blue] .crest{background:#e3eff7;border-color:#a6c8d9;color:#547f99}
+.card[data-theme=blue] .divider{color:#7099ad}
+.card[data-theme=blue] .divider::before,.card[data-theme=blue] .divider::after{background:linear-gradient(90deg,transparent,#a2c6d9)}
 </style>
 </head>
 <body>
 <div class="gift-scene" aria-hidden="true"><span class="gift-ornament">🎄</span><span class="gift-ornament">🦌</span><span class="gift-ornament">⛄</span><span class="gift-ornament">🎅</span><span class="gift-ornament">❄️</span><span class="gift-ornament">✨</span></div><div class="glow" aria-hidden="true"></div><div class="snow" id="snow" aria-hidden="true"></div>
 <main class="wrap">
 <div class="brand">Carlo.Mes · Natale 2026</div>
-<article class="card" aria-labelledby="greeting">
+<section class="envelope-stage" id="original-envelope"><h1 style="font-size:clamp(28px,6vw,43px);line-height:1.15">Un augurio speciale per te</h1><div class="envelope-visual" aria-hidden="true"><div class="envelope-letter">✦</div><div class="envelope-front"></div><div class="envelope-flap"></div><div class="envelope-seal">✦</div></div><p class="envelope-caption">Un piccolo pensiero da parte di Carlo.Mes.</p><button class="action action-main" id="open-envelope" type="button">Apri il biglietto ✨</button></section>
+<div id="original-result" hidden><article class="card" id="original-card" aria-labelledby="greeting" data-theme="green">
 <span class="corner" aria-hidden="true"></span><span class="corner tr" aria-hidden="true"></span><span class="corner br" aria-hidden="true"></span><span class="corner bl" aria-hidden="true"></span>
 <div class="crest" aria-hidden="true"><span class="star">✦</span></div>
 <div class="kicker">Un augurio speciale per te</div>
@@ -88,10 +134,14 @@ body{background:radial-gradient(ellipse at 12% 0%,#fff 0%,transparent 47%),radia
 <p class="wish">Con i migliori auguri,</p>
 <div class="signature">Carlo.Mes</div>
 <div class="year">Natale 2026</div>
-</article>
-<div class="actions"><button type="button" class="action action-main" id="download-card">↓ Scarica il biglietto per me</button><a class="action action-alt" href="biglietto-personalizzato.html">🎁 Crea un biglietto di auguri personalizzato per qualcun altro</a></div><p class="action-status" id="download-status" role="status" hidden></p><p class="footer">La magia più bella è quella che rimane nei nostri ricordi.</p>
+</article><fieldset class="style-pick" id="style-pick"><legend>Scegli lo stile del biglietto</legend><div class="style-options">
+<label class="style-choice"><input type="radio" name="theme" value="green" checked><span class="style-swatch green" aria-hidden="true"></span>Verde e oro</label>
+<label class="style-choice"><input type="radio" name="theme" value="red"><span class="style-swatch red" aria-hidden="true"></span>Rosso Natale</label>
+<label class="style-choice"><input type="radio" name="theme" value="blue"><span class="style-swatch blue" aria-hidden="true"></span>Blu ghiaccio</label>
+</div></fieldset>
+<div class="actions"><button type="button" class="action action-main" id="download-card">↓ Scarica il biglietto per me</button><button type="button" class="action action-alt" id="share-card">Condividi il biglietto su WhatsApp</button><a class="action action-alt" href="biglietto-personalizzato.html">🎁 Crea un biglietto di auguri personalizzato per qualcun altro</a></div><p class="action-status" id="download-status" role="status" hidden></p><a class="share-fallback" id="share-fallback" href="https://wa.me/?text=Buon%20Natale%21" target="_blank" rel="noopener noreferrer" hidden>Apri WhatsApp e allega il PNG salvato</a></div><p class="footer">La magia più bella è quella che rimane nei nostri ricordi.</p>
 </main>
-<script src="biglietti-png.js"></script>
+<script src="biglietti-png.js?v=4"></script>
 <script>
 const snow=document.getElementById('snow');
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
@@ -109,13 +159,29 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
  snow.append(frag);
 }
 
+const $=id=>document.getElementById(id);
+$('open-envelope').addEventListener('click',()=>{
+ $('open-envelope').disabled=true;$('original-envelope').classList.add('opening');
+ setTimeout(()=>{$('original-envelope').hidden=true;$('original-result').hidden=false;},matchMedia('(prefers-reduced-motion: reduce)').matches?0:1150);
+});
+let selectedTheme='green';
+$('style-pick').addEventListener('change',e=>{if(e.target.name==='theme'){selectedTheme=e.target.value;$('original-card').dataset.theme=selectedTheme;}});
+function makeCard(){const c=document.createElement('canvas');CarloMesBiglietti.render(c,{theme:selectedTheme});return c;}
+$('share-card').addEventListener('click',async()=>{
+ $('share-fallback').hidden=true;downloadStatus.hidden=false;
+ try{
+  const result=await CarloMesBiglietti.share(makeCard(),CarloMesBiglietti.filename());
+  if(result==='downloaded'){$('share-fallback').hidden=false;downloadStatus.textContent='Il PNG è stato preparato. Apri WhatsApp e allegalo alla chat.';}
+  else if(result==='cancelled')downloadStatus.hidden=true;
+  else downloadStatus.textContent='Biglietto pronto per la condivisione.';
+ }catch(error){downloadStatus.textContent='Condivisione non disponibile. Scarica il PNG e allegalo manualmente.';$('share-fallback').hidden=false;}
+});
 const downloadButton=document.getElementById('download-card');
 const downloadStatus=document.getElementById('download-status');
 downloadButton.addEventListener('click',()=>{
  downloadStatus.hidden=false;
  try{
-  const c=document.createElement('canvas');
-  CarloMesBiglietti.render(c);
+  const c=makeCard();
   CarloMesBiglietti.download(c,CarloMesBiglietti.filename());
   downloadStatus.textContent='Download avviato! Cerca il biglietto PNG tra i download del tuo dispositivo.';
  }catch(error){downloadStatus.textContent='Non è stato possibile scaricare il biglietto. Ricarica la pagina e riprova.';}
