@@ -91,6 +91,40 @@ body{background:radial-gradient(ellipse at 12% 0%,#fff 0%,transparent 47%),radia
 .edit-card{box-shadow:none;padding:12px 15px}
 .preview-title:focus{outline:none}
 @media(prefers-reduced-motion:reduce){.next-field,.preview-wrap,#result-actions{animation:none!important}}
+
+[hidden]{display:none!important}
+.style-pick{border:0;margin:18px 0 0;padding:0;text-align:left;min-width:0}
+.style-pick legend{font-size:14px;font-weight:750;color:#214b38;margin-bottom:9px}
+.style-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.style-choice{position:relative;display:grid;place-items:center;gap:7px;min-width:0;border:1px solid #d5e0d5;border-radius:13px;background:#fffdf9;padding:12px 5px;text-align:center;cursor:pointer;font-size:12px;font-weight:700;color:#355944;line-height:1.35}
+.style-choice input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.style-choice:has(input:checked){outline:2px solid #37815a;border-color:#37815a;background:#edf6ef}
+.style-choice:has(input:focus-visible){outline:3px solid #498b64;outline-offset:3px}
+.style-choice:has(input:disabled){cursor:default}
+.style-choice:has(input:disabled) input{cursor:default}
+.style-swatch{display:block;width:40px;height:40px;border-radius:50%;border:1px solid #0001}
+.style-swatch.green{background:linear-gradient(135deg,#214b38 50%,#d4b474 50%)}
+.style-swatch.red{background:linear-gradient(135deg,#852c3b 50%,#e0ad74 50%)}
+.style-swatch.blue{background:linear-gradient(135deg,#234b6c 50%,#b4d7e8 50%)}
+.envelope-stage{padding:38px 12px 24px;text-align:center}
+.envelope-visual{position:relative;width:min(78%,302px);aspect-ratio:1.57;margin:42px auto 28px;border-radius:13px;background:#d9bd82;perspective:900px;box-shadow:0 12px 30px #5c754128}
+.envelope-letter{position:absolute;inset:9px 14px 5px;border:1px solid #c5a167;border-radius:9px;background:linear-gradient(145deg,#fffaf0,#f6ebcc);display:grid;place-items:center;color:#a77935;font-size:48px;transform:translateY(0);transition:transform .65s .22s}
+.envelope-front{position:absolute;inset:0;border-radius:13px;background:linear-gradient(150deg,#ebd6a5,#c5a062);clip-path:polygon(0 0,50% 49%,100% 0,100% 100%,0 100%);z-index:2}
+.envelope-flap{position:absolute;inset:0;z-index:3;transform-origin:top;transition:transform .55s;backface-visibility:visible}
+.envelope-flap::before{content:"";position:absolute;inset:0;background:linear-gradient(155deg,#f3dfb2,#d1ad71);clip-path:polygon(0 0,100% 0,50% 60%);border-radius:13px}
+.envelope-seal{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);z-index:4;width:43px;height:43px;border-radius:50%;display:grid;place-items:center;background:#8b343e;color:#ffe4aa;border:2px solid #bd7d69;box-shadow:0 3px 6px #432b2540;font-size:24px;transition:opacity .2s}
+.envelope-stage.opening .envelope-flap{transform:rotateX(165deg);z-index:1}
+.envelope-stage.opening .envelope-seal{opacity:0}
+.envelope-stage.opening .envelope-letter{transform:translateY(-42%)}
+.envelope-caption{color:#59745e;font-size:15px;line-height:1.5;margin:10px 0 20px}
+.share-fallback{display:block;font-size:14px;color:#287a49;text-decoration:underline;margin:10px 0;text-align:center}
+@media(prefers-reduced-motion:reduce){.envelope-flap,.envelope-letter,.envelope-seal{transition:none!important}}
+
+.field textarea{width:100%;resize:vertical;min-height:90px;padding:13px 15px;border:1px solid #d6c6a9;border-radius:12px;background:#fffdf9;color:#214b38;font:inherit;font-size:16px}
+.field textarea:focus{outline:3px solid #d6b97b77;border-color:#b38a47}
+.field textarea[readonly]{background:#edf5ee}
+.dedication-counter{font-size:12px;color:#59745e;text-align:right;margin:4px 0}
+#custom-envelope{padding:10px 0 0}
 </style>
 </head>
 <body>
@@ -105,17 +139,21 @@ body{background:radial-gradient(ellipse at 12% 0%,#fff 0%,transparent 47%),radia
 <div class="fields">
 <div class="field" id="recipient-field"><label for="recipient">A chi vuoi augurare buon Natale?</label><input id="recipient" name="destinatario" type="text" maxlength="60" placeholder="Nome del destinatario" required></div>
 <div class="field next-field" id="sender-field" hidden><label for="sender">Da parte di chi?</label><input id="sender" name="mittente" type="text" maxlength="60" placeholder="Il tuo nome" autocomplete="given-name" required disabled></div>
-</div>
+<div class="next-field" id="extra-fields" hidden><div class="field"><label for="dedication">Dedica personale (facoltativa)</label><textarea id="dedication" maxlength="180" rows="3" placeholder="Scrivi un augurio tutto tuo…" disabled></textarea><p class="dedication-counter" id="dedication-counter">0 / 180</p></div><fieldset class="style-pick" id="style-pick"><legend>Scegli lo stile del biglietto</legend><div class="style-options">
+<label class="style-choice"><input type="radio" name="theme" value="green" checked><span class="style-swatch green" aria-hidden="true"></span>Verde e oro</label>
+<label class="style-choice"><input type="radio" name="theme" value="red"><span class="style-swatch red" aria-hidden="true"></span>Rosso Natale</label>
+<label class="style-choice"><input type="radio" name="theme" value="blue"><span class="style-swatch blue" aria-hidden="true"></span>Blu ghiaccio</label>
+</div></fieldset></div></div>
 <p class="action-status" id="form-status" role="status" hidden></p>
 <div class="actions"><button class="action action-main" id="confirm-card" type="submit">Conferma →</button></div>
-<div class="preview-wrap" id="preview-wrap" hidden><div class="preview-title" id="preview-title" tabindex="-1">Il tuo biglietto è pronto!</div><canvas id="card-preview" role="img" aria-label="Biglietto personalizzato"></canvas></div>
-<div class="actions" id="result-actions" hidden><button class="action action-main" id="save-card" type="button">↓ Scarica immagine PNG</button><button class="action action-alt edit-card" id="edit-card" type="button">Modifica i nomi</button></div>
-<p class="action-status" id="download-status" role="status" hidden></p>
+<div class="envelope-stage" id="custom-envelope" hidden><div class="envelope-visual" aria-hidden="true"><div class="envelope-letter">✦</div><div class="envelope-front"></div><div class="envelope-flap"></div><div class="envelope-seal">✦</div></div><p class="envelope-caption" role="status">Il tuo biglietto sta prendendo vita…</p></div><div class="preview-wrap" id="preview-wrap" hidden><div class="preview-title" id="preview-title" tabindex="-1">Il tuo biglietto è pronto!</div><canvas id="card-preview" role="img" aria-label="Biglietto personalizzato"></canvas></div>
+<div class="actions" id="result-actions" hidden><button class="action action-main" id="save-card" type="button">↓ Scarica immagine PNG</button><button class="action action-alt" id="share-card" type="button">Condividi il biglietto su WhatsApp</button><button class="action action-alt edit-card" id="edit-card" type="button">Modifica il biglietto</button></div>
+<p class="action-status" id="download-status" role="status" hidden></p><a class="share-fallback" id="share-fallback" href="https://wa.me/?text=Buon%20Natale%21" target="_blank" rel="noopener noreferrer" hidden>Apri WhatsApp e allega il PNG salvato</a>
 </form>
 </section>
 <a class="back" href="biglietto.html">← Torna al biglietto Carlo.Mes</a>
 </main>
-<script src="biglietti-png.js?v=3"></script>
+<script src="biglietti-png.js?v=4"></script>
 <script>
 
 const snow=document.getElementById('snow');
@@ -140,8 +178,10 @@ const senderField=$('sender-field'),confirmButton=$('confirm-card');
 const preview=$('card-preview'),previewWrap=$('preview-wrap'),resultActions=$('result-actions');
 const statusBox=$('form-status'),downloadStatus=$('download-status');
 let stage=0,generated=null;
+const dedication=$('dedication'),extraFields=$('extra-fields'),themePick=$('style-pick'),envelope=$('custom-envelope');
+dedication.addEventListener('input',()=>{$('dedication-counter').textContent=dedication.value.length+' / 180';});
 function status(message){statusBox.textContent=message;statusBox.hidden=!message;}
-function values(){return {to:CarloMesBiglietti.normalizeName(recipient.value),from:CarloMesBiglietti.normalizeName(sender.value),date:new Date()};}
+function values(){return {to:CarloMesBiglietti.normalizeName(recipient.value),from:CarloMesBiglietti.normalizeName(sender.value),dedication:CarloMesBiglietti.normalizeDedication(dedication.value),theme:new FormData(form).get('theme')||'green',date:new Date()};}
 form.addEventListener('submit',e=>{
  e.preventDefault();
  if(stage===2)return;
@@ -151,7 +191,7 @@ form.addEventListener('submit',e=>{
    const to=CarloMesBiglietti.normalizeName(recipient.value);
    if(!to){status('Inserisci il nome della persona a cui vuoi dedicare il biglietto.');recipient.focus();return;}
    recipient.value=to;recipient.readOnly=true;
-   senderField.hidden=false;sender.disabled=false;
+   senderField.hidden=false;sender.disabled=false;extraFields.hidden=false;dedication.disabled=false;themePick.disabled=false;
    stage=1;confirmButton.textContent='Conferma e genera ✨';
    sender.focus();
    return;
@@ -161,9 +201,15 @@ form.addEventListener('submit',e=>{
   CarloMesBiglietti.render(preview,opts);
   preview.setAttribute('aria-label','Biglietto per '+opts.to+', da parte di '+opts.from+', '+CarloMesBiglietti.stamp(opts.date)+'. Creato con Carlo.Mes.');
   generated=opts;stage=2;sender.value=opts.from;sender.readOnly=true;
-  confirmButton.hidden=true;previewWrap.hidden=false;resultActions.hidden=false;
-  $('preview-title').focus({preventScroll:true});
-  previewWrap.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+  confirmButton.hidden=true;dedication.readOnly=true;themePick.disabled=true;
+  envelope.hidden=false;envelope.classList.remove('opening');
+  envelope.scrollIntoView({behavior:'smooth',block:'center'});
+  requestAnimationFrame(()=>requestAnimationFrame(()=>envelope.classList.add('opening')));
+  setTimeout(()=>{
+   envelope.hidden=true;previewWrap.hidden=false;resultActions.hidden=false;
+   $('preview-title').focus({preventScroll:true});
+   previewWrap.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+  },matchMedia('(prefers-reduced-motion: reduce)').matches?0:1250);
  }catch(error){status('Non è stato possibile generare il biglietto. Ricarica la pagina e riprova.');}
 });
 $('save-card').addEventListener('click',()=>{
@@ -174,9 +220,19 @@ $('save-card').addEventListener('click',()=>{
   downloadStatus.textContent='Download avviato! Il biglietto PNG è pronto per essere inviato alla persona che hai scelto.';
  }catch(error){downloadStatus.textContent='Non è stato possibile scaricare il biglietto. Riprova.';}
 });
+$('share-card').addEventListener('click',async()=>{
+ if(stage!==2||!generated)return;
+ $('share-fallback').hidden=true;downloadStatus.hidden=false;
+ try{
+  const result=await CarloMesBiglietti.share(preview,CarloMesBiglietti.filename(generated.to));
+  if(result==='downloaded'){$('share-fallback').hidden=false;downloadStatus.textContent='Il PNG è stato preparato. Apri WhatsApp e allegalo alla chat.';}
+  else if(result==='cancelled')downloadStatus.hidden=true;
+  else downloadStatus.textContent='Biglietto pronto per la condivisione.';
+ }catch(error){downloadStatus.textContent='Condivisione non disponibile. Scarica il PNG e allegalo manualmente.';$('share-fallback').hidden=false;}
+});
 $('edit-card').addEventListener('click',()=>{
  stage=0;generated=null;recipient.readOnly=false;sender.readOnly=false;sender.disabled=true;senderField.hidden=true;
- previewWrap.hidden=true;resultActions.hidden=true;downloadStatus.hidden=true;
+ previewWrap.hidden=true;resultActions.hidden=true;downloadStatus.hidden=true;extraFields.hidden=true;dedication.readOnly=false;dedication.disabled=true;themePick.disabled=false;$('share-fallback').hidden=true;envelope.hidden=true;
  confirmButton.hidden=false;confirmButton.textContent='Conferma →';status('');recipient.focus();
 });
 </script>
