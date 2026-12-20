@@ -90,14 +90,14 @@ function filename(to){
  const name=normalizeName(to).replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,'').slice(0,48);
  return name?'Biglietto-di-Natale-per-'+name+'.png':'Biglietto-di-Natale-CarloMes.png';
 }
-async function share(canvas,name){
+async function share(canvas,name,text){
  const uri=canvas.toDataURL('image/png'),raw=atob(uri.split(',')[1]);
  const bytes=Uint8Array.from(raw,ch=>ch.charCodeAt(0));
  if(typeof File==='function'&&typeof navigator.share==='function'){
   const file=new File([bytes],name,{type:'image/png'});
   try{
-   if(typeof navigator.canShare==='function'&&navigator.canShare({files:[file]})){
-    await navigator.share({files:[file],title:'Un biglietto di Natale'});return 'shared';
+   if(typeof navigator.canShare==='function'&&navigator.canShare({files:[file],text})){
+    await navigator.share({files:[file],text});return 'shared';
    }
   }catch(error){if(error.name==='AbortError')return 'cancelled';}
  }
