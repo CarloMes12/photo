@@ -75,6 +75,7 @@
 .greeting-dialog{background:radial-gradient(ellipse at 50% 0%,#ffedc5,transparent 58%),#fffdf9;border-color:#e4cfaa}
 .greeting-dialog .gift-icon{display:grid;place-items:center;width:75px;height:75px;margin:0 auto 15px;border-radius:22px;border:1px solid #e8cf99;background:#fff2d6;font-size:39px;animation:check-pop .6s .12s both}
 .greeting-dialog .gift-cta{background:linear-gradient(125deg,#986b2e,#b38a47);box-shadow:0 7px 20px #9f783b28;color:#fff}
+body.archive-purchase .blue-reminder-reopen,body.archive-purchase .consent,body.archive-purchase .review-link{display:none!important}
 </style>
 </head>
 <body>
@@ -162,7 +163,7 @@ reopenReminderBtn.addEventListener('click',()=>{
  if(!blueReminder.open&&!blueReminderClosing)blueReminder.showModal();
 });
 function openBlueReminder(){
- if(blueReminderShown)return;
+ if(archivePurchase||blueReminderShown)return;
  blueReminderShown=true;
  blueReminderTimer=setTimeout(()=>{
   blueReminderTimer=null;
@@ -209,7 +210,7 @@ document.getElementById('device-title').textContent=deviceHelp.title;
 document.getElementById('device-intro').textContent=deviceHelp.intro;
 document.getElementById('device-success').textContent=deviceHelp.success;
 for(const item of deviceHelp.steps){const li=document.createElement('li');li.textContent=item;document.getElementById('device-steps').append(li);}
-let verified=null,checking=false,requestNumber=0;
+let verified=null,checking=false,requestNumber=0;let archivePurchase=false;
 const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 const acceptTerms=document.getElementById('accept-terms');
 const consentDialog=document.getElementById('consent-dialog');
@@ -275,7 +276,7 @@ async function verifyPayment({showLoading=false}={}){
     response=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session_id:sessionId}),cache:'no-store'});
     data=await response.json();
    }catch{throw new Error('Connessione non disponibile. Riprova.');}
-   if(response.ok && data.success && data.download_url){verified=data;return true;}
+   if(response.ok && data.success && data.download_url){verified=data;archivePurchase=data.archive_purchase===true;document.body.classList.toggle('archive-purchase',archivePurchase);return true;}
    if(response.status===403 && data.error==='Pagamento non ancora confermato' && i<3){await wait(1200);continue;}
    throw new Error(data.error||'Impossibile verificare il pagamento');
   }
@@ -366,7 +367,7 @@ document.getElementById('review-dialog-link').addEventListener('click',closeRevi
 reviewDialog.addEventListener('cancel',e=>{e.preventDefault();closeReview();});
 async function downloadPhoto(){
  if(downloading||!verified)return;
- if(!acceptTerms.checked){consentDialog.showModal();return;}
+ if(!archivePurchase&&!acceptTerms.checked){consentDialog.showModal();return;}
  downloading=true;downloadSuccess.hidden=true;downloadBtn.disabled=true;downloadBtn.setAttribute('aria-busy','true');downloadBtn.innerHTML='<span class="loading" aria-hidden="true"></span>Preparo il download…';
  try{
   let response=await fetch(verified.download_url,{cache:'no-store'});
@@ -382,7 +383,7 @@ async function downloadPhoto(){
   link.download=verified.photo_id||'Foto_Magica.jpg';
   document.body.appendChild(link);link.click();link.remove();
   statusEl.hidden=true;downloadSuccess.hidden=false;
-  scheduleReview();
+  if(archivePurchase)scheduleGreeting();else scheduleReview();
   setTimeout(()=>URL.revokeObjectURL(url),30000);
  }catch(error){statusEl.hidden=false;statusEl.textContent=error.message+' Riprova o ricarica questa pagina.';}
  finally{downloading=false;downloadBtn.removeAttribute('aria-busy');downloadBtn.disabled=false;downloadBtn.innerHTML='↓ &nbsp; Scarica la fotografia';}
