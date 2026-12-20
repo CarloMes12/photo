@@ -85,21 +85,26 @@ body{background:radial-gradient(ellipse at 12% 0%,#fff 0%,transparent 47%),radia
 .style-swatch.red{background:linear-gradient(135deg,#852c3b 50%,#e0ad74 50%)}
 .style-swatch.blue{background:linear-gradient(135deg,#234b6c 50%,#b4d7e8 50%)}
 .envelope-stage{padding:24px 12px 24px;text-align:center}
-.envelope-visual{position:relative;width:min(84%,315px);aspect-ratio:1.04;margin:12px auto 18px;isolation:isolate;perspective:1000px}
-.envelope-visual::before{content:"";position:absolute;inset:38% 0 0;border-radius:12px;background:linear-gradient(145deg,#d9ba80,#b99559);box-shadow:0 12px 26px #5c754128}
-.envelope-letter{position:absolute;inset:41% 7% 7%;border:1px solid #c5a167;border-radius:6px;background:linear-gradient(145deg,#fffaf0,#f6ebcc);z-index:1;transform:translateY(0);transition:transform .65s .85s cubic-bezier(.25,.65,.25,1);box-shadow:inset 0 0 0 5px #fff9eb,inset 0 0 0 6px #d5bd85}
-.envelope-front{position:absolute;inset:38% 0 0;border-radius:0 0 12px 12px;background:linear-gradient(36deg,#d6b77c 0 49.5%,transparent 50%),linear-gradient(-36deg,#e1c791 0 49.5%,transparent 50%),linear-gradient(145deg,#e9d2a0,#c6a066);clip-path:polygon(0 0,50% 49%,100% 0,100% 100%,0 100%);z-index:3}
-.envelope-flap{position:absolute;inset:38% 0 0;z-index:4;transform-origin:top center;transform:rotateX(0deg);backface-visibility:visible}
+.envelope-visual{position:relative;width:min(84%,315px);aspect-ratio:1.04;margin:12px auto 18px;isolation:isolate;overflow:visible}
+.envelope-visual::before{content:"";position:absolute;inset:38% 0 0;border-radius:10px 10px 12px 12px;background:linear-gradient(145deg,#d9ba80,#b99559);box-shadow:0 12px 26px #5c754128}
+.envelope-letter{position:absolute;inset:42% 7% 7%;border:1px solid #c5a167;border-radius:6px;background:#fff9e8;z-index:1;transform:translateY(0);box-shadow:inset 0 0 0 5px #fff9eb,inset 0 0 0 6px #d5bd85}
+.envelope-front{position:absolute;inset:38% 0 0;border-radius:10px 10px 12px 12px;background:linear-gradient(31deg,#e1c48b 0 49.8%,transparent 50.2%),linear-gradient(-31deg,#e8ce9a 0 49.8%,transparent 50.2%),#d9b77d;z-index:2;overflow:hidden}
+.envelope-flap{position:absolute;inset:38% 0 0;z-index:3;transform-origin:top center;transform:scaleY(1);will-change:transform}
 .envelope-flap::before{content:"";position:absolute;inset:0;background:linear-gradient(155deg,#f3dfb2,#d1ad71);clip-path:polygon(0 0,100% 0,50% 56%);border-radius:8px 8px 0 0}
-.envelope-seal{position:absolute;left:50%;top:70%;transform:translate(-50%,-50%);z-index:5;width:39px;height:39px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 25%,#bd6064,#85323d 70%);color:#ffe4aa;border:2px solid #bd7d69;box-shadow:0 3px 6px #432b2540;font-size:21px;transition:opacity .28s,transform .28s}
-.envelope-stage.opening .envelope-flap{animation:open-flap 1.15s .22s cubic-bezier(.38,.05,.22,1) both}
-@keyframes open-flap{0%{transform:rotateX(0deg);z-index:4}49%{z-index:4}50%{z-index:0}100%{transform:rotateX(180deg);z-index:0}}
-.envelope-stage.opening .envelope-seal{opacity:0;transform:translate(-50%,-50%) scale(.8)}
-.envelope-stage.opening .envelope-letter{transform:translateY(-13%)}
-.envelope-stage.opening .envelope-visual{animation:envelope-fade .35s 1.65s ease both}
-@keyframes envelope-fade{to{opacity:0;transform:translateY(-5px) scale(.98)}}
+.envelope-seal{position:absolute;left:50%;top:70%;transform:translate(-50%,-50%);z-index:4;width:39px;height:39px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 25%,#bd6064,#85323d 70%);color:#ffe4aa;border:2px solid #bd7d69;box-shadow:0 3px 6px #432b2540;font-size:21px}
+.envelope-stage.opening .envelope-flap{animation:open-flap 1.35s .2s cubic-bezier(.45,.02,.22,1) both}
+@keyframes open-flap{from{transform:scaleY(1)}to{transform:scaleY(-1)}}
+.envelope-stage.opening .envelope-seal{animation:seal-release .3s ease both}
+@keyframes seal-release{to{opacity:0;transform:translate(-50%,-50%) scale(.8)}}
+.envelope-stage.opening .envelope-letter{animation:peek-paper .65s 1.25s cubic-bezier(.2,.8,.2,1) both}
+@keyframes peek-paper{to{transform:translateY(-21%)}}
+.envelope-stage.opening{animation:envelope-fade .45s 2s ease both}
+@keyframes envelope-fade{to{opacity:0;transform:translateY(-6px)}}
 .envelope-caption{color:#59745e;font-size:15px;line-height:1.5;margin:10px 0 20px}
-@media(prefers-reduced-motion:reduce){.envelope-stage.opening .envelope-flap,.envelope-stage.opening .envelope-visual{animation:none!important}.envelope-flap,.envelope-letter,.envelope-seal{transition:none!important}}
+#original-result:not([hidden]){animation:card-reveal .65s cubic-bezier(.2,.8,.2,1) both}
+@keyframes card-reveal{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.envelope-stage.opening,.envelope-stage.opening * ,#original-result:not([hidden]){animation:none!important}}
+
 
 #original-result:not([hidden]){animation:arrival .7s ease both}
 #original-result .style-pick{margin:20px auto 0}
@@ -144,12 +149,12 @@ body{background:radial-gradient(ellipse at 12% 0%,#fff 0%,transparent 47%),radia
 </div></fieldset>
 <div class="actions"><button type="button" class="action action-main" id="download-card">↓ Scarica il biglietto per me</button><button type="button" class="action action-alt" id="share-card">Condividi il biglietto su WhatsApp</button><a class="action action-alt" href="biglietto-personalizzato.html">🎁 Crea un biglietto di auguri personalizzato per qualcun altro</a></div><p class="action-status" id="download-status" role="status" hidden></p><a class="share-fallback" id="share-fallback" href="https://wa.me/?text=Buon%20Natale%21" target="_blank" rel="noopener noreferrer" hidden>Apri WhatsApp e allega il PNG salvato</a></div><p class="footer">La magia più bella è quella che rimane nei nostri ricordi.</p>
 </main>
-<script src="biglietti-png.js?v=4"></script>
+<script src="biglietti-png.js?v=5"></script>
 <script>
 const snow=document.getElementById('snow');
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
  const frag=document.createDocumentFragment();
- for(let i=0;i<42;i++){
+ for(let i=0;i<22;i++){
   const flake=document.createElement('i');flake.className='flake';
   flake.style.setProperty('--s',(2+Math.random()*5).toFixed(1)+'px');
   flake.style.setProperty('--x',(Math.random()*100).toFixed(2)+'%');
@@ -165,16 +170,18 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
 const $=id=>document.getElementById(id);
 $('open-envelope').addEventListener('click',()=>{
  $('open-envelope').disabled=true;$('original-envelope').classList.add('opening');
- setTimeout(()=>{$('original-envelope').hidden=true;$('original-result').hidden=false;},matchMedia('(prefers-reduced-motion: reduce)').matches?0:2050);
+ setTimeout(()=>{$('original-envelope').hidden=true;$('original-result').hidden=false;},matchMedia('(prefers-reduced-motion: reduce)').matches?0:2450);
 });
 let selectedTheme='green';
 $('style-pick').addEventListener('change',e=>{if(e.target.name==='theme'){selectedTheme=e.target.value;$('original-card').dataset.theme=selectedTheme;}});
 function makeCard(){const c=document.createElement('canvas');CarloMesBiglietti.render(c,{theme:selectedTheme});return c;}
 $('share-card').addEventListener('click',async()=>{
+ const shareText="Ti mando un piccolo pensiero per augurarti un Natale pieno di gioia, serenità e momenti speciali! 🎄✨ Ho scelto questo biglietto creato da Carlo.Mes per condividere un po’ di magia con te. Se ti va, vieni a scoprire anche tu la magia del Natale a casa di Carlo, a Calvenzano. Buone feste! ❤️";
+ $('share-fallback').href='https://wa.me/?text='+encodeURIComponent(shareText);
  $('share-fallback').hidden=true;downloadStatus.hidden=false;
  try{
-  const result=await CarloMesBiglietti.share(makeCard(),CarloMesBiglietti.filename());
-  if(result==='downloaded'){$('share-fallback').hidden=false;downloadStatus.textContent='Il PNG è stato preparato. Apri WhatsApp e allegalo alla chat.';}
+  const result=await CarloMesBiglietti.share(makeCard(),CarloMesBiglietti.filename(),shareText);
+  if(result==='downloaded'){$('share-fallback').hidden=false;downloadStatus.textContent='Il PNG è stato preparato. Apri WhatsApp con il messaggio già pronto e allega il PNG alla chat.';}
   else if(result==='cancelled')downloadStatus.hidden=true;
   else downloadStatus.textContent='Biglietto pronto per la condivisione.';
  }catch(error){downloadStatus.textContent='Condivisione non disponibile. Scarica il PNG e allegalo manualmente.';$('share-fallback').hidden=false;}
