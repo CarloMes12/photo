@@ -46,17 +46,28 @@
 .sale-slot{min-height:45px;padding:5px 8px;border:1px solid #e6eee8;border-radius:9px;background:#f8fbf8;display:flex;flex-direction:column;justify-content:center;gap:3px;font-size:11px;line-height:1.15;overflow-wrap:anywhere}
 .sale-slot.active.free{background:#fff5e0;border-color:#f0e2bd;color:#805e24}.sale-slot.active.paid{background:#eaf6ed;border-color:#d6e8d9;color:#276d43}
 .sale-slot strong{font-size:11px;font-weight:800}.sale-channel{font-size:10px;color:inherit;opacity:.9}.tile-actions{align-items:stretch}.tile-actions .btn{white-space:nowrap;letter-spacing:-.02em}@media(max-width:365px){.tile-actions .btn{font-size:11px}}
+
+.record-grid,.health-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.health-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.record-card,.health-card{border:1px solid #d5e7db;border-radius:16px;background:#f7fbf8;padding:16px;min-width:0}
+.record-card .record-label,.health-card .record-label{font-size:13px;font-weight:750;color:#597362}
+.record-value{font-size:clamp(23px,4vw,32px);font-weight:850;margin:10px 0;color:#287a49}
+.record-date,.health-detail{font-size:12px;color:#597362;line-height:1.55;overflow-wrap:anywhere}
+.health-state{font-size:14px;font-weight:800;margin:10px 0 6px;color:#587062}
+.health-state[data-state=ok]{color:#217642}.health-state[data-state=fail]{color:#a5363e}.health-state[data-state=wait]{color:#946822}
+.report-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:15px 0}
+@media(max-width:600px){.health-grid{grid-template-columns:1fr}.record-card{padding:12px}.report-actions .btn{width:100%}}
 </style></head><body><div class="scene" aria-hidden="true"><span class="orn">🎄</span><span class="orn">🦌</span><span class="orn">🎅</span><span class="orn">❄️</span></div><div class="wrap"><header class="head"><div><div class="eyebrow">Carlo.Mes • Natale</div><h1>La tua dashboard 🎄</h1><div class="sub">Statistiche e archivio fotografico • accesso riservato</div></div><div class="actions"><button class="btn alt hidden" id="refresh">↻ Aggiorna</button><button class="btn alt hidden" id="logout">Esci</button></div></header><section class="panel login" id="login"><h2>🔒 Codice di accesso</h2><p class="muted">Inserisci il PIN a 4 cifre per visualizzare le statistiche.</p><p class="session-loading" role="status">Sto caricando la tua dashboard…</p><form id="loginForm"><div class="pin-dots" id="pinDots" aria-label="PIN inserito: 0 cifre"><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span></div><div class="keypad" id="keypad"><button class="key" type="button" data-digit="1">1</button><button class="key" type="button" data-digit="2">2</button><button class="key" type="button" data-digit="3">3</button><button class="key" type="button" data-digit="4">4</button><button class="key" type="button" data-digit="5">5</button><button class="key" type="button" data-digit="6">6</button><button class="key" type="button" data-digit="7">7</button><button class="key" type="button" data-digit="8">8</button><button class="key" type="button" data-digit="9">9</button><button class="key erase" type="button" id="erase" aria-label="Cancella ultima cifra">⌫</button><button class="key" type="button" data-digit="0">0</button><button class="key action" type="submit" id="loginButton" disabled>Invia</button></div><p class="err" id="loginError" role="alert"></p></form></section><main id="app" class="hidden"><nav class="dash-tabs" aria-label="Sezioni dashboard"><button type="button" class="dash-tab selected" id="tab-photos" aria-selected="true">📸 Foto</button><button type="button" class="dash-tab" id="tab-reviews" aria-selected="false">⭐ Recensioni</button></nav><div id="photos-view"><div class="stats"><div class="stat"><div class="name">📸 Foto scattate</div><div class="num" id="shot">—</div></div><div class="stat"><div class="name">🛒 Vendite totali</div><div class="num" id="sold">—</div></div><div class="stat"><div class="name">💶 Incasso lordo</div><div class="num" id="revenue">—</div></div><div class="stat"><div class="name">📊 Tasso di acquisto</div><div class="num" id="rate">—</div></div><div class="stat"><div class="name">🎁 Vendite gratuite (0 €)</div><div class="num" id="free">—</div></div><div class="stat"><div class="name">💳 Vendite a pagamento</div><div class="num" id="paid">—</div></div><div class="stat"><div class="name">🖼️ Foto diverse acquistate</div><div class="num" id="uniqueSold">—</div></div><div class="stat"><div class="name">💰 Valore medio ordine</div><div class="num" id="average">—</div></div></div><section class="panel"><div class="sectiontitle"><h2>Andamento delle vendite</h2><span class="muted" id="updated">—</span></div><div class="bar" aria-label="Percentuale di foto vendute"><div id="progress"></div></div><p class="muted" id="explain">—</p><p class="muted">Incasso lordo: prima delle commissioni Stripe e di eventuali costi. I rimborsi non vengono sottratti automaticamente.</p></section><section class="panel"><div class="sectiontitle"><h2>Archivio fotografico</h2><span class="muted" id="totalPhotos">—</span></div><div class="filters"><input id="search" placeholder="Cerca per nome o numero foto" aria-label="Cerca fotografia"><select id="filter" aria-label="Filtra fotografie"><option value="all">Tutte le foto</option><option value="sold">Con almeno una vendita</option><option value="paid">Con vendita a pagamento</option><option value="free">Con vendita gratuita</option><option value="unsold">Mai vendute</option></select></div><div class="gallery" id="gallery"></div><div class="pager"><button class="btn alt" id="prev">← Precedenti</button><span class="muted" id="page">—</span><button class="btn alt" id="next">Successive →</button></div><p class="muted">Le miniature mostrano gli originali, in modo privato e tramite link temporanei. Puoi creare un pagamento per qualsiasi foto disponibile.</p></section><section class="panel daily-chart-panel" aria-labelledby="daily-chart-title">
 <div class="sectiontitle"><div><h2 id="daily-chart-title">Report degli ultimi 7 giorni</h2><p class="muted" style="margin:5px 0 0">Da oggi ai sei giorni precedenti, anche senza fotografie</p></div></div>
-<div class="daily-legend" aria-hidden="true"><span><i class="shots-key"></i>Foto scattate</span><span><i class="sold-key"></i>Foto diverse acquistate</span></div>
+<div class="record-grid" aria-label="Record giornalieri dell’intero archivio"><article class="record-card"><div class="record-label">📸 Record fotografie</div><div class="record-value" id="record-shots">—</div><div class="record-date" id="record-shots-date">Intero archivio disponibile</div></article><article class="record-card"><div class="record-label">💶 Record incassi lordi</div><div class="record-value" id="record-revenue">—</div><div class="record-date" id="record-revenue-date">Ordini Stripe completati</div></article></div><div class="report-actions"><button type="button" class="btn alt" id="export-report" disabled>↓ Scarica report CSV · 7 giorni</button><span class="muted" id="export-status" role="status"></span></div><p class="muted">Il record incassi e il CSV usano il giorno di creazione degli ordini Stripe completati. Le fotografie sono conteggiate per data di archivio.</p><div class="daily-legend" aria-hidden="true"><span><i class="shots-key"></i>Foto scattate</span><span><i class="sold-key"></i>Foto diverse acquistate</span></div>
 <div id="daily-chart" class="daily-chart" aria-live="polite"></div><p id="daily-summary" class="muted daily-summary"></p>
 <p class="muted daily-summary">Gli ordini e gli incassi lordi sono attribuiti al giorno in cui è stata registrata la fotografia nell’archivio, non alla data del pagamento. Le vendite gratuite contano come ordini ma non come incassi.</p>
-</section></div><div id="reviews-view" class="hidden"><section class="panel"><div class="sectiontitle"><h2>⭐ Recensioni dei visitatori</h2><button class="btn alt" type="button" id="reviews-refresh">↻ Aggiorna</button></div><div class="stats reviews-stats"><div class="stat"><div class="name">Recensioni totali</div><div class="num" id="reviews-total">—</div></div><div class="stat"><div class="name">Valutazione media</div><div class="num" id="reviews-average">—</div></div></div><p class="err" id="reviews-error" role="status"></p><div id="reviews-items" class="muted">Apri questa scheda per caricare le recensioni.</div></section></div></main><div class="foot">Carlo.Mes • Area amministrativa privata</div></div><dialog class="checkout-dialog" id="checkout-dialog" aria-labelledby="checkout-title"><h2 id="checkout-title">Link di acquisto</h2><p id="checkout-description" class="muted"></p><label for="checkout-link">Link personale • valido 7 giorni</label><input id="checkout-link" type="text" readonly autocomplete="off" spellcheck="false"><p id="checkout-status" class="muted" role="status"></p><div class="actions"><button type="button" class="btn" id="checkout-share">Condividi</button><button type="button" class="btn alt" id="checkout-copy">Copia link</button><a class="btn alt" id="checkout-open" target="_blank" rel="noopener noreferrer">Apri anteprima ↗</a></div><button type="button" class="btn alt close-checkout" id="checkout-close">Chiudi</button></dialog><script>
+</section><section class="panel" aria-labelledby="health-title"><div class="sectiontitle"><div><h2 id="health-title">Diagnostica privata</h2><p class="muted">Verifica i servizi senza effettuare acquisti.</p></div><button class="btn alt" id="health-run" type="button">↻ Esegui verifica</button></div><div class="health-grid" aria-live="polite"><article class="health-card"><div class="record-label">Supabase · archivio</div><div class="health-state" id="health-storage">Non verificato</div><div class="health-detail" id="health-storage-detail">Accesso allo storage</div></article><article class="health-card"><div class="record-label">Stripe</div><div class="health-state" id="health-stripe">Non verificato</div><div class="health-detail" id="health-stripe-detail">Lettura API checkout</div></article><article class="health-card"><div class="record-label">Ultima fotografia</div><div class="health-state" id="health-photo">Non verificato</div><div class="health-detail" id="health-photo-detail">Disponibilità dal sito pubblico</div></article></div><p class="muted" id="health-time" role="status">Avvia la verifica quando vuoi.</p></section></div><div id="reviews-view" class="hidden"><section class="panel"><div class="sectiontitle"><h2>⭐ Recensioni dei visitatori</h2><button class="btn alt" type="button" id="reviews-refresh">↻ Aggiorna</button></div><div class="stats reviews-stats"><div class="stat"><div class="name">Recensioni totali</div><div class="num" id="reviews-total">—</div></div><div class="stat"><div class="name">Valutazione media</div><div class="num" id="reviews-average">—</div></div></div><p class="err" id="reviews-error" role="status"></p><div id="reviews-items" class="muted">Apri questa scheda per caricare le recensioni.</div></section></div></main><div class="foot">Carlo.Mes • Area amministrativa privata</div></div><dialog class="checkout-dialog" id="checkout-dialog" aria-labelledby="checkout-title"><h2 id="checkout-title">Link di acquisto</h2><p id="checkout-description" class="muted"></p><label for="checkout-link">Link personale • valido 7 giorni</label><input id="checkout-link" type="text" readonly autocomplete="off" spellcheck="false"><p id="checkout-status" class="muted" role="status"></p><div class="actions"><button type="button" class="btn" id="checkout-share">Condividi</button><button type="button" class="btn alt" id="checkout-copy">Copia link</button><a class="btn alt" id="checkout-open" target="_blank" rel="noopener noreferrer">Apri anteprima ↗</a></div><button type="button" class="btn alt close-checkout" id="checkout-close">Chiudi</button></dialog><script>
 'use strict';
 const SUPABASE_URL='https://jpctjrzvjljhouvpmptb.supabase.co';
 const API=SUPABASE_URL+'/functions/v1/dashboard-admin';
 const CHECKOUT_API=SUPABASE_URL+'/functions/v1/crea-pagamento';
-let token='',photos=[],page=0,pinValue='',reviewItems=[];
+let token='',photos=[],page=0,pinValue='',reviewItems=[],salesDays=null;
 const SESSION_KEY='carlomes.photo.dashboard.session.v2';const LEGACY_SESSION_KEY='carlomes.photo.dashboard.session.v1';const SESSION_DURATION=3600000;let sessionTimer=null;
 function validSession(value){return typeof value==='string'&&/^\d{10}\.[A-Za-z0-9_-]+$/.test(value);}
 function readSession(){try{const raw=localStorage.getItem(SESSION_KEY);if(raw){const saved=JSON.parse(raw);if(validSession(saved.token))return saved;}const old=localStorage.getItem(LEGACY_SESSION_KEY);if(validSession(old))return {token:old,startedAt:null};}catch{}return null;}
@@ -71,9 +82,9 @@ async function restoreSession(){const saved=readSession();if(!saved)return;token
 let thumbnailSession=null;const perPage=16;const $=id=>document.getElementById(id);
 const eur=n=>new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR'}).format(n/100);
 const dt=s=>s?new Date(s).toLocaleString('it-IT',{dateStyle:'short',timeStyle:'short'}):'Data non disponibile';
-function showLogin(message=''){$('login').classList.remove('restoring');forgetSession();closeCheckout();clearThumbnails();$('gallery').replaceChildren();token='';photos=[];reviewItems=[];$('daily-chart').replaceChildren();$('daily-summary').textContent='';$('login').classList.remove('hidden');$('app').classList.add('hidden');$('refresh').classList.add('hidden');$('logout').classList.add('hidden');$('loginError').textContent=message;pinValue='';updateDots();}
+function showLogin(message=''){$('login').classList.remove('restoring');forgetSession();closeCheckout();clearThumbnails();$('gallery').replaceChildren();token='';photos=[];reviewItems=[];salesDays=null;resetExtras();$('daily-chart').replaceChildren();$('daily-summary').textContent='';$('login').classList.remove('hidden');$('app').classList.add('hidden');$('refresh').classList.add('hidden');$('logout').classList.add('hidden');$('loginError').textContent=message;pinValue='';updateDots();}
 async function login(e){e.preventDefault();$('loginError').textContent='';const btn=$('loginButton');btn.disabled=true;try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pin:pinValue}),cache:'no-store'});const j=await r.json();if(!r.ok||!j.token)throw Error(j.error||'PIN non valido');if(!validSession(j.token))throw Error('Risposta di accesso non valida. Riprova.');token=j.token;storeSession(token);scheduleExpiry();pinValue='';updateDots();$('login').classList.add('restoring');const ok=await load();if(ok&&token===j.token)showApp();}catch(err){showLogin(err.message||'Errore di connessione')}finally{btn.disabled=false}}
-async function load(){const requestToken=token;const b=$('refresh');b.disabled=true;b.textContent='Caricamento…';try{const r=await fetch(API,{headers:{'Authorization':'Bearer '+token},cache:'no-store'});const j=await r.json();if(token!==requestToken)return false;if(r.status===401||r.status===403)throw Error('Accesso non autorizzato o sessione scaduta.');if(!r.ok||!j.success)throw Error(j.error||'Errore caricamento dati');const s=j.stats;photos=Array.isArray(j.photos)?j.photos:[];const shots=photos.reduce((max,p)=>{const match=/^foto_natale_(\d{3,12})\.(jpg|jpeg|png|webp)$/i.exec(p.name||'');return match?Math.max(max,Number(match[1])):max},0);const rate=shots?100*s.sold/shots:0;for(const [id,value] of Object.entries({shot:shots,sold:s.orders,uniqueSold:s.sold,revenue:eur(s.revenue_cents),rate:rate.toFixed(1)+'%',free:s.free_sales,paid:s.paid_sales,average:eur(s.average_order_cents)}))$(id).textContent=value;$('progress').style.width=Math.min(100,rate)+'%';$('explain').textContent=`${s.sold} fotografie diverse acquistate su ${shots} scattate (ultimo numero) • ${s.orders} ordini completati`;page=0;render();renderDailyChart();$('updated').textContent='Aggiornato: '+new Date().toLocaleTimeString('it-IT');return true;}catch(err){if(/autorizzato|scaduta/.test(err.message)){showLogin(err.message);return false;}else{alert(err.message);throw err}}finally{b.disabled=false;b.textContent='↻ Aggiorna'}}
+async function load(){const requestToken=token;const b=$('refresh');b.disabled=true;b.textContent='Caricamento…';try{const r=await fetch(API,{headers:{'Authorization':'Bearer '+token},cache:'no-store'});const j=await r.json();if(token!==requestToken)return false;if(r.status===401||r.status===403)throw Error('Accesso non autorizzato o sessione scaduta.');if(!r.ok||!j.success)throw Error(j.error||'Errore caricamento dati');const s=j.stats;photos=Array.isArray(j.photos)?j.photos:[];salesDays=Array.isArray(j.sales_days)?j.sales_days:null;const shots=photos.reduce((max,p)=>{const match=/^foto_natale_(\d{3,12})\.(jpg|jpeg|png|webp)$/i.exec(p.name||'');return match?Math.max(max,Number(match[1])):max},0);const rate=shots?100*s.sold/shots:0;for(const [id,value] of Object.entries({shot:shots,sold:s.orders,uniqueSold:s.sold,revenue:eur(s.revenue_cents),rate:rate.toFixed(1)+'%',free:s.free_sales,paid:s.paid_sales,average:eur(s.average_order_cents)}))$(id).textContent=value;$('progress').style.width=Math.min(100,rate)+'%';$('explain').textContent=`${s.sold} fotografie diverse acquistate su ${shots} scattate (ultimo numero) • ${s.orders} ordini completati`;page=0;render();renderDailyChart();renderRecords();$('updated').textContent='Aggiornato: '+new Date().toLocaleTimeString('it-IT');return true;}catch(err){if(/autorizzato|scaduta/.test(err.message)){showLogin(err.message);return false;}else{alert(err.message);throw err}}finally{b.disabled=false;b.textContent='↻ Aggiorna'}}
 const dailyDateKey=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Rome',year:'numeric',month:'2-digit',day:'2-digit'});
 const dailyDateLabel=new Intl.DateTimeFormat('it-IT',{timeZone:'Europe/Rome',weekday:'short',day:'numeric',month:'long',year:'numeric'});
 function dayOfPhoto(value){
@@ -124,6 +135,75 @@ function renderDailyChart(){
   host.append(row);
  }
 }
+
+
+function resetExtras(){
+ $('record-shots').textContent='—';$('record-revenue').textContent='—';$('record-shots-date').textContent='Intero archivio disponibile';$('record-revenue-date').textContent='Ordini Stripe completati';
+ $('export-report').disabled=true;$('export-status').textContent='';
+ for(const key of ['storage','stripe','photo'])healthState(key,'Non verificato','','');
+ $('health-time').textContent='Avvia la verifica quando vuoi.';$('health-run').disabled=false;
+}
+function archiveDays(){
+ const days=new Map();
+ for(const p of photos){const date=dayOfPhoto(p.created_at);if(date)days.set(date,(days.get(date)||0)+1);}
+ return days;
+}
+function orderedSales(){
+ return Array.isArray(salesDays)?salesDays.filter(d=>d&&/^\d{4}-\d{2}-\d{2}$/.test(d.date)):[];
+}
+function labelDay(key){return dailyDateLabel.format(new Date(key+'T12:00:00Z'));}
+function renderRecords(){
+ const shots=[...archiveDays()].sort((a,b)=>b[1]-a[1]||b[0].localeCompare(a[0]))[0];
+ $('record-shots').textContent=shots?shots[1]+' foto':'—';
+ $('record-shots-date').textContent=shots?labelDay(shots[0]):'Nessuna fotografia con data disponibile';
+ const revenue=orderedSales().filter(x=>countValue(x.revenue)>0).sort((a,b)=>countValue(b.revenue)-countValue(a.revenue)||b.date.localeCompare(a.date))[0];
+ $('record-revenue').textContent=salesDays===null?'—':eur(revenue?countValue(revenue.revenue):0);
+ $('record-revenue-date').textContent=salesDays===null?'Dati per giorno non disponibili':revenue?labelDay(revenue.date):'Nessun incasso registrato';
+ $('export-report').disabled=salesDays===null;
+}
+function exportReport(){
+ if(!token||salesDays===null)return;
+ const shots=archiveDays(),sales=new Map(orderedSales().map(d=>[d.date,d]));
+ const today=dayOfPhoto(new Date()),start=new Date(today+'T12:00:00Z').getTime();
+ const lines=['Data;Foto in archivio;Ordini completati;Vendite pagate;Vendite gratuite;Incassi lordi EUR'];
+ for(let offset=6;offset>=0;offset--){
+  const key=new Date(start-offset*86400000).toISOString().slice(0,10),d=sales.get(key)||{};
+  lines.push([key,shots.get(key)||0,countValue(d.orders),countValue(d.paid),countValue(d.free),(countValue(d.revenue)/100).toFixed(2).replace('.',',')].join(';'));
+ }
+ const blob=new Blob(['\uFEFF'+lines.join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='CarloMes-Report-7-giorni-'+today+'.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+ $('export-status').textContent='Report pronto per Excel.';
+}
+function healthState(key,label,detail,state){
+ const el=$('health-'+key);el.textContent=label;el.dataset.state=state;$('health-'+key+'-detail').textContent=detail;
+}
+async function timedFetch(url,options={}){
+ const c=new AbortController(),timer=setTimeout(()=>c.abort(),15000);
+ try{const response=await fetch(url,{...options,signal:c.signal,cache:'no-store'});const body=await response.json();if(!response.ok)throw Error('HTTP '+response.status);return body;}finally{clearTimeout(timer);}
+}
+async function runHealth(){
+ if(!token)return;const auth=token,button=$('health-run');button.disabled=true;
+ for(const key of ['storage','stripe','photo'])healthState(key,'Verifica in corso…','','wait');
+ $('health-time').textContent='Controllo dei servizi in corso…';
+ const serviceTask=(async()=>{try{
+ const j=await timedFetch(API+'?action=health',{headers:{Authorization:'Bearer '+auth}});
+ if(token!==auth)return;
+ for(const key of ['storage','stripe']){const result=j[key];if(typeof result?.ok!=='boolean'){healthState(key,'Non verificabile','Risposta non disponibile','fail');continue;}healthState(key,result.ok?'Operativo':'Errore di collegamento',result.ok?'Risposta ricevuta · '+countValue(result.ms)+' ms':'Controlla il servizio',''+(result.ok?'ok':'fail'));}
+ }catch{if(token===auth)for(const key of ['storage','stripe'])healthState(key,'Non verificabile','Funzione diagnostica non raggiungibile','fail');}})();
+ const photoTask=(async()=>{try{
+ const j=await timedFetch(SUPABASE_URL+'/functions/v1/ultima-foto');
+ if(token!==auth)return;
+ if(!j.success||typeof j.photo_url!=='string')throw Error('Foto non disponibile');
+ const u=new URL(j.photo_url);if(u.origin!==SUPABASE_URL)throw Error('URL non valido');
+ const name=typeof j.photo_id==='string'&&/^foto_natale_\d+\.(jpg|jpeg|png|webp)$/i.test(j.photo_id)?j.photo_id:'Anteprima disponibile';
+ const img=new Image();await new Promise((resolve,reject)=>{const t=setTimeout(()=>{img.src='';reject(Error('Timeout'));},10000);img.onload=()=>{clearTimeout(t);resolve();};img.onerror=()=>{clearTimeout(t);reject(Error('Immagine non disponibile'));};img.src=u.href;});
+ if(token===auth)healthState('photo','Disponibile',name,'ok');
+ }catch{if(token===auth)healthState('photo','Non disponibile','Controlla caricamento e connessione','fail');}})();
+ await Promise.all([serviceTask,photoTask]);
+ if(token===auth){button.disabled=false;$('health-time').textContent='Ultima verifica: '+new Date().toLocaleString('it-IT',{timeZone:'Europe/Rome'});}
+}
+$('export-report').addEventListener('click',exportReport);
+$('health-run').addEventListener('click',runHealth);
 
 function clearThumbnails(){
  const state=thumbnailSession;if(!state)return;
