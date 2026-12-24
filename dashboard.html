@@ -260,7 +260,7 @@ $('checkout-share').addEventListener('click',async()=>{if(!checkoutUrl)return;if
 async function createCheckout(name,mode,btn,other){
  if(!token||!/^foto_natale_\d{3,12}\.(jpg|jpeg|png|webp)$/.test(name))return;
  const auth=token;const original=btn.textContent;let popup=null;
- if(mode==='buy'){popup=window.open('about:blank','_blank');if(popup){try{popup.opener=null;popup.document.title='Preparazione della fotografia';popup.document.body.textContent='Preparazione della tua fotografia…';}catch{}}}
+ if(mode==='buy'){popup=window.open('./foto-archivio.html?preparazione=1','_blank');if(popup){try{popup.opener=null;}catch{}}}
  btn.disabled=true;other.disabled=true;btn.textContent='Attendi…';
  try{
   const response=await fetch(CHECKOUT_API,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+auth},body:JSON.stringify({action:'archive-invite',photo_id:name}),cache:'no-store'});
