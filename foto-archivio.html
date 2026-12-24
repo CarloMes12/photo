@@ -28,6 +28,7 @@
 'use strict';
 const API='https://jpctjrzvjljhouvpmptb.supabase.co/functions/v1/crea-pagamento';
 const invite=new URLSearchParams(location.hash.slice(1)).get('invito');
+if(/^[A-Za-z0-9_-]{5}$/.test(invite||'')){try{history.replaceState(null,'','/photo/#'+invite);}catch{}}
 const $=id=>document.getElementById(id);
 const photo=$('photo'),picture=$('picture'),status=$('status'),buy=$('buy'),retry=$('retry'),error=$('error'),caption=$('caption');
 let ready=false,busy=false,loadId=0;
