@@ -267,7 +267,7 @@ async function createCheckout(name,mode,btn,other){
   const data=await response.json();
   if(!response.ok||typeof data.invite_url!=='string')throw Error(data.error||'Impossibile creare il pagamento');
   const url=new URL(data.invite_url);if(url.origin!=='https://carlomes12.github.io'||url.pathname!=='/photo/foto-archivio.html'||!url.hash.startsWith('#invito='))throw Error('Link fotografia non valido');
-  const code=new URLSearchParams(url.hash.slice(1)).get('invito');if(/^[A-Za-z0-9_-]{10}(?:[A-Za-z0-9_-]{5})?$/.test(code||'')){url.pathname='/photo/foto/';url.hash=code;}
+  const code=new URLSearchParams(url.hash.slice(1)).get('invito');if(/^(?:[A-Za-z0-9_-]{5}|[A-Za-z0-9_-]{10}|[A-Za-z0-9_-]{15})$/.test(code||'')){url.pathname='/photo/';url.hash=code;}
   if(token!==auth){if(popup&&!popup.closed)popup.close();return;}
   if(mode==='buy'&&popup&&!popup.closed){popup.location.replace(url.href);}else{showCheckout(name,url.href);}
  }catch(e){if(popup&&!popup.closed)popup.close();if(token===auth)alert(e.message||'Pagamento non disponibile');}
