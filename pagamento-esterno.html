@@ -90,7 +90,7 @@ html[data-cm-theme="neutro"] .flake{color:#8faece}
 <div aria-hidden="true" class="scene"><span class="ornament">🎄</span><span class="ornament">🦌</span><span class="ornament">⛄</span><span class="ornament">🎄</span><span class="ornament">❄️</span><span class="ornament">✨</span><span class="flake">❄</span><span class="flake">❄</span><span class="flake">❄</span><span class="flake">❄</span><span class="flake">❄</span></div>
 <main>
 <div class="brand">Carlo.Mes · Natale</div>
-<section class="step active" id="checking" data-state="loading"><div aria-hidden="true" class="hero" id="verify-icon">🎄📸</div><div class="pill">Servizio fotografico Carlo.Mes</div><h1>La tua foto di Natale</h1><div class="verification-box"><strong id="verify-heading">Verifica del pagamento</strong><p aria-live="polite" id="verify-status" role="status">Sto recuperando la tua fotografia…</p></div><button class="secondary" hidden id="verify-retry" type="button">↻ Riprova la verifica</button><a class="primary home-button" href="index.html">← Torna alla pagina iniziale</a></section><section aria-labelledby="title1" class="step" id="step1">
+<section class="step" id="checking" data-state="loading"><div aria-hidden="true" class="hero" id="verify-icon">🎄📸</div><div class="pill">Servizio fotografico Carlo.Mes</div><h1>La tua foto di Natale</h1><div class="verification-box"><strong id="verify-heading">Verifica del pagamento</strong><p aria-live="polite" id="verify-status" role="status">Sto recuperando la tua fotografia…</p></div><button class="secondary" hidden id="verify-retry" type="button">↻ Riprova la verifica</button><a class="primary home-button" href="index.html">← Torna alla pagina iniziale</a></section><section aria-labelledby="title1" class="step active" id="step1">
 <div aria-hidden="true" class="hero">🎁</div><div class="pill">Un ricordo speciale per te</div>
 <h1 id="title1">Grazie per il tuo pagamento!</h1>
 <p class="lead">Grazie mille per aver acceso la magia del Natale con noi. ❤️</p>
@@ -148,11 +148,10 @@ html[data-cm-theme="neutro"] .flake{color:#8faece}
 </dialog>
 <script>
 'use strict';
-// Accesso automatico dal QR privato: nessun codice da digitare.
+// Accesso dal QR fisso, nessun codice, ultima foto bloccata alla prima apertura.
 const API='https://jpctjrzvjljhouvpmptb.supabase.co/functions/v1/pagamento-esterno';
-const access=new URLSearchParams(location.hash.slice(1)).get('accesso')||'';
 let visit;try{visit=sessionStorage.getItem('cm-external-visit');if(!visit){visit=crypto.randomUUID();sessionStorage.setItem('cm-external-visit',visit);}}catch{visit=crypto.randomUUID();}
-async function externalRequest(action,grant){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},cache:'no-store',body:JSON.stringify({action,access,visit,grant})});const j=await r.json();if(!r.ok||!j.success)throw Error(j.error||'Fotografia non disponibile');return j;}
+async function externalRequest(action,grant){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},cache:'no-store',body:JSON.stringify({action,visit,grant})});const j=await r.json();if(!r.ok||!j.success)throw Error(j.error||'Fotografia non disponibile');return j;}
 const steps=[document.getElementById('step1'),document.getElementById('step2'),document.getElementById('step3')];
 const checkingStep=document.getElementById('checking');
 const verifyStatus=document.getElementById('verify-status');
@@ -267,7 +266,7 @@ async function showStep(index){
 }
 function showVerification(message,state="error"){
  checkingStep.dataset.state=state;
- document.getElementById("verify-heading").textContent=state==="loading"?"Sto preparando il tuo ricordo":state==="missing"?"Apri il QR privato":"Fotografia non disponibile";
+ document.getElementById("verify-heading").textContent=state==="loading"?"Sto preparando il tuo ricordo":state==="missing"?"Fotografia non disponibile":"Fotografia non disponibile";
  document.getElementById("verify-icon").textContent=CMTheme.words(state==="loading"?"🎄📸":"🎄🔎",CMTheme.current);
  checkingStep.classList.add('active');steps.forEach(el=>el.classList.remove('active'));
  verifyStatus.textContent=message;
@@ -277,11 +276,10 @@ async function verifyPayment({showLoading=false}={}){
  checking=true;verifyRetry.hidden=true;
  if(showLoading)showVerification('Sto recuperando la tua fotografia…','loading');
  try{
-  if(!/^[a-f0-9]{64}$/.test(access))throw Error('Scansiona il QR che Carlo.Mes ti mostra dopo il pagamento.');
   const result=await externalRequest('verify');
   if(!result.download_url||!result.grant)throw Error('Fotografia non disponibile.');
   verified=result;return true;
- }catch(error){if(showLoading){showVerification(error.message,access?'error':'missing');verifyRetry.hidden=!access;}else{statusEl.hidden=false;statusEl.textContent=error.message;}return false;}
+ }catch(error){if(showLoading){showVerification(error.message,'error');verifyRetry.hidden=false;}else{statusEl.hidden=false;statusEl.textContent=error.message;}return false;}
  finally{checking=false;}
 }
 function loadImage(url){return new Promise((resolve,reject)=>{
@@ -296,7 +294,8 @@ async function showPhoto(){
  try{
   // Una nuova verifica restituisce un URL firmato aggiornato, per LA STESSA foto acquistata.
   if(!verified || !verified.download_url){
-   const ok=await verifyPayment();if(!ok)throw new Error('Verifica non riuscita. Ricarica questa pagina per riprovare.');
+   await initialVerification;
+   const ok=!!verified||await verifyPayment();if(!ok)throw new Error('Verifica non riuscita. Ricarica questa pagina per riprovare.');
   }
   const url=verified.download_url;
   try{await loadImage(url);}catch{
@@ -383,7 +382,8 @@ async function downloadPhoto(){
  finally{downloading=false;downloadBtn.removeAttribute('aria-busy');downloadBtn.disabled=false;downloadBtn.innerHTML='↓ &nbsp; Scarica la fotografia';}
 }
 downloadBtn.addEventListener('click',downloadPhoto);
-verifyPayment({showLoading:true}).then(ok=>{if(ok)showStep(0);});
+const initialVerification=verifyPayment();
+celebrate();
 </script>
 </body>
 </html>
