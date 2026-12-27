@@ -317,7 +317,7 @@ async function showPhoto(){
   }
   if(id!==requestNumber)return;
   img.style.display='block';statusEl.hidden=true;downloadBtn.disabled=false;
-  const photoId=document.getElementById('photo-id');photoId.textContent=verified.photo_id?'ID fotografia: '+verified.photo_id:'';photoId.hidden=!verified.photo_id;
+  const photoId=document.getElementById('photo-id');photoId.textContent=verified.photo_id?'ID fotografia: '+(verified.display_name||verified.photo_id):'';photoId.hidden=!verified.photo_id;
  }catch(e){if(id===requestNumber){statusEl.hidden=false;statusEl.textContent=e.message+' Riprova o ricarica questa pagina.';}}
 
 }
@@ -389,7 +389,7 @@ async function downloadPhoto(){
   const blob=await response.blob();
   const url=URL.createObjectURL(blob);
   const link=document.createElement('a');link.href=url;
-  link.download=verified.photo_id||'Foto_Magica.jpg';
+  link.download=verified.display_name||verified.photo_id||'Foto_Magica.jpg';
   document.body.appendChild(link);link.click();link.remove();
   statusEl.hidden=true;downloadSuccess.hidden=false;
   if(archivePurchase)scheduleGreeting();else scheduleReview();
