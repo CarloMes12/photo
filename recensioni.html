@@ -16,7 +16,15 @@ body{margin:0;min-height:100svh;padding:32px 16px 55px;background:radial-gradien
 .wrap{position:relative;z-index:1;max-width:740px;margin:auto}.card{background:#fffdf9ee;backdrop-filter:blur(12px);border:1px solid #fff;border-radius:28px;padding:clamp(24px,5vw,40px);box-shadow:0 24px 70px #2a5e4525;margin:0 0 22px}.hero-card{text-align:center}.brand{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:800;color:#b35c50}.hero{font-size:57px;margin:13px 0 4px;line-height:1.15}h1{font-family:Georgia,serif;font-size:clamp(29px,6vw,42px);line-height:1.16;margin:14px 0;color:#215943}h2{font-family:Georgia,serif;color:#215943;font-size:clamp(23px,4vw,29px);margin:0 0 14px}p{line-height:1.65;color:#5c7468;margin:12px auto 18px}.lead{font-size:16px;max-width:520px}.pill{display:inline-block;border:1px solid #e3d9c8;background:#fff8e9;color:#8a6040;padding:8px 13px;border-radius:50px;font-size:12px;font-weight:700}.intro-note{font-size:13px;color:#8a7155;background:#fff6e6;border:1px solid #f0dfc2;border-radius:12px;padding:12px;margin-top:20px}
 label{display:block;font-weight:750;color:#2e5947;margin:18px 0 8px;font-size:14px}input,textarea{width:100%;border:1px solid #c9dfd0;border-radius:14px;background:#fff;color:#25453b;font:inherit;padding:15px;outline:none;transition:border-color .2s,box-shadow .2s}textarea{min-height:160px;resize:vertical;line-height:1.6}input:focus,textarea:focus{border-color:#428c66;box-shadow:0 0 0 4px #dcefe2}.stars{display:flex;justify-content:center;gap:8px;padding:12px 0}.star{border:0;background:none;color:#c4ccc4;font-size:43px;cursor:pointer;line-height:1;padding:4px;transition:transform .2s,color .2s}.star.active{color:#d4a548}.star:hover{transform:scale(1.12)}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.muted{font-size:13px;color:#6e8174}.primary{width:100%;border:0;background:linear-gradient(125deg,#236448,#33835d);color:#fff;border-radius:15px;padding:16px 20px;font-size:16px;font-weight:750;box-shadow:0 8px 20px #2868492b;transition:transform .2s,filter .2s;cursor:pointer}.primary:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.06)}.primary:disabled{opacity:.52;cursor:wait}.secondary{border:1px solid #bad2c2;background:#fff;color:#286c4c;border-radius:14px;padding:11px 16px;font-weight:700;cursor:pointer}.secondary:hover{background:#edf7ef}button:focus-visible,a:focus-visible{outline:3px solid #d8a74b;outline-offset:4px}.status{min-height:24px;margin-top:16px;text-align:center;font-size:14px;font-weight:700}.error{color:#a22b36}.ok{color:#267548}#count{font-size:13px;color:#718578;white-space:nowrap}.entry{background:#f8fbf7;border:1px solid #e1ede3;border-radius:17px;padding:20px;margin-top:14px}.entry .row{flex-wrap:wrap}.entry strong{color:#2e5947;font-size:16px}.entry p{white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0}.gold{color:#d2a342;letter-spacing:2px;font-size:18px}.footer{text-align:center;color:#8d9e91;font-size:11px;letter-spacing:.06em;margin-top:26px}.back{display:inline-block;color:#286c4c;font-weight:700;text-decoration:none;margin-top:18px}#board{min-height:50px}@media(max-width:680px){.ornament:nth-child(1),.ornament:nth-child(3){left:-20px;opacity:.25}.ornament:nth-child(2),.ornament:nth-child(4){right:-20px;opacity:.25}.card{padding:25px 20px;border-radius:23px}.star{font-size:37px}.row{flex-wrap:wrap}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
-</head>
+<style data-cm-theme>
+html:not([data-cm-theme-ready="yes"]) .greeting-link,html:not([data-cm-theme="natale"]) .greeting-link,html:not([data-cm-theme="natale"]) #daily-greeting{display:none!important}
+html[data-cm-theme="halloween"] body{background:radial-gradient(ellipse at 12% 0%,#fff5dd,transparent 48%),linear-gradient(145deg,#f7e0ca,#e5d7ed);background-attachment:fixed}
+html[data-cm-theme="halloween"] .ornament,html[data-cm-theme="halloween"] .orn{opacity:.68}
+html[data-cm-theme="halloween"] .flake{color:#8f5478}
+html[data-cm-theme="neutro"] body{background:radial-gradient(ellipse at 12% 0%,#fff,transparent 45%),linear-gradient(145deg,#edf5ff,#d6e5f3);background-attachment:fixed}
+html[data-cm-theme="neutro"] .flake{color:#8faece}
+@media print{html[data-cm-theme] body{background:#fff}}
+</style><script src="./photo-theme.js?v=1"></script></head>
 <body>
 <div aria-hidden="true" class="scene"><span class="ornament">🎄</span><span class="ornament">🦌</span><span class="ornament">⛄</span><span class="ornament">🎄</span><span class="ornament">❄️</span><span class="ornament">✨</span><span class="flake">❄</span><span class="flake">❄</span><span class="flake">❄</span><span class="flake">❄</span><span class="flake">❄</span></div>
 <div class="wrap">
@@ -30,7 +38,7 @@ label{display:block;font-weight:750;color:#2e5947;margin:18px 0 8px;font-size:14
 'use strict';
 const API='https://jpctjrzvjljhouvpmptb.supabase.co/functions/v1/recensioni-natale';
 const $=id=>document.getElementById(id);
-let rating=5;
+let rating=5,reviewTheme=null;$('send').disabled=true;
 const bad=['cazzo','cazzi','cazzata','merda','merdoso','vaffanculo','fanculo','stronzo','stronza','stronzi','stronze','puttana','puttane','troia','troie','bastardo','bastarda','coglione','coglioni','porco dio','dio cane','figlio di puttana','idiota','imbecille','deficiente','cretino','cretina','stupido','stupida','fuck','fucking','shit','bitch','asshole','nigger','faggot'];
 function normalize(s){return s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[@4]/g,'a').replace(/0/g,'o').replace(/[1!|]/g,'i').replace(/3/g,'e').replace(/[$5]/g,'s').replace(/[^a-z0-9]+/g,' ')}
 function blocked(s){const words=' '+normalize(s).replace(/\s+/g,' ').trim()+' ',compact=words.replace(/\s/g,'');return bad.some(term=>{const t=normalize(term).trim();return words.includes(' '+t+' ')||(t.length>=5&&compact.includes(t.replace(/\s/g,'')))});}
@@ -53,9 +61,10 @@ async function apiRequest(options={}){
  return j;
 }
 async function load(){
- const board=$('board');board.textContent='Caricamento recensioni…';
+ const board=$('board');reviewTheme=null;$('send').disabled=true;board.textContent='Caricamento recensioni…';
  try{
   const j=await apiRequest();
+  if(!['natale','neutro','halloween'].includes(j.theme))throw Error('Tema non disponibile. Riprova.');reviewTheme=j.theme;CMTheme.apply(j.theme);$('send').disabled=false;
   if(!Array.isArray(j.recensioni))throw Error('Risposta incompleta: manca la lista recensioni.');
   board.replaceChildren();
   if(!j.recensioni.length){board.textContent='Nessuna recensione presente. Sii il primo a lasciarne una!';return;}
@@ -73,7 +82,7 @@ async function load(){
  }catch(e){board.textContent='Impossibile leggere le recensioni: '+e.message;}
 }
 $('refresh').addEventListener('click',load);
-$('form').addEventListener('submit',async e=>{e.preventDefault();const nome=$('nome').value.trim().replace(/\s+/g,' '),messaggio=$('messaggio').value.trim().replace(/\s+/g,' ');if(nome.length<2||nome.length>40||messaggio.length<50||messaggio.length>500){status('Inserisci un nome valido e una recensione tra 50 e 500 caratteri.',true);return;}if(blocked(nome)||blocked(messaggio)){status('Questa recensione non può essere pubblicata. Modifica il testo e riprova.',true);return;}const btn=$('send');btn.disabled=true;status('Pubblicazione in corso…');try{await apiRequest({method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'publish',nome,stelle:rating,messaggio})});$('form').reset();rating=5;updateStars();$('count').textContent='0 / 500';status('Grazie! La tua recensione è stata pubblicata.');await load();}catch(err){status(err.message||'Errore di rete',true)}finally{btn.disabled=false}});
+$('form').addEventListener('submit',async e=>{e.preventDefault();if(!reviewTheme){status('Attendi il caricamento del tema e riprova.',true);return;}const nome=$('nome').value.trim().replace(/\s+/g,' '),messaggio=$('messaggio').value.trim().replace(/\s+/g,' ');if(nome.length<2||nome.length>40||messaggio.length<50||messaggio.length>500){status('Inserisci un nome valido e una recensione tra 50 e 500 caratteri.',true);return;}if(blocked(nome)||blocked(messaggio)){status('Questa recensione non può essere pubblicata. Modifica il testo e riprova.',true);return;}const btn=$('send');btn.disabled=true;status('Pubblicazione in corso…');try{await apiRequest({method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'publish',nome,stelle:rating,messaggio,theme:reviewTheme})});$('form').reset();rating=5;updateStars();$('count').textContent='0 / 500';status('Grazie! La tua recensione è stata pubblicata.');await load();}catch(err){status(err.message||'Errore di rete',true)}finally{btn.disabled=!reviewTheme}});
 load();
 
 </script>

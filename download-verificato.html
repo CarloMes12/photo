@@ -77,7 +77,15 @@
 .greeting-dialog .gift-cta{background:linear-gradient(125deg,#986b2e,#b38a47);box-shadow:0 7px 20px #9f783b28;color:#fff}
 body.archive-purchase .blue-reminder-reopen,body.archive-purchase .consent,body.archive-purchase .review-link{display:none!important}
 </style>
-</head>
+<style data-cm-theme>
+html:not([data-cm-theme-ready="yes"]) .greeting-link,html:not([data-cm-theme="natale"]) .greeting-link,html:not([data-cm-theme="natale"]) #daily-greeting{display:none!important}
+html[data-cm-theme="halloween"] body{background:radial-gradient(ellipse at 12% 0%,#fff5dd,transparent 48%),linear-gradient(145deg,#f7e0ca,#e5d7ed);background-attachment:fixed}
+html[data-cm-theme="halloween"] .ornament,html[data-cm-theme="halloween"] .orn{opacity:.68}
+html[data-cm-theme="halloween"] .flake{color:#8f5478}
+html[data-cm-theme="neutro"] body{background:radial-gradient(ellipse at 12% 0%,#fff,transparent 45%),linear-gradient(145deg,#edf5ff,#d6e5f3);background-attachment:fixed}
+html[data-cm-theme="neutro"] .flake{color:#8faece}
+@media print{html[data-cm-theme] body{background:#fff}}
+</style><script src="./photo-theme.js?v=1"></script></head>
 <body>
 <div aria-hidden="true" class="scene"><span class="ornament">🎄</span><span class="ornament">🦌</span><span class="ornament">⛄</span><span class="ornament">🎄</span><span class="ornament">❄️</span><span class="ornament">✨</span><span class="flake">❄</span><span class="flake">❄</span><span class="flake">❄</span><span class="flake">❄</span><span class="flake">❄</span></div>
 <main>
@@ -259,7 +267,7 @@ async function showStep(index){
 function showVerification(message,state="error"){
  checkingStep.dataset.state=state;
  document.getElementById("verify-heading").textContent=state==="loading"?"Verifica del pagamento":state==="missing"?"Nessun acquisto trovato":"Pagamento non verificato";
- document.getElementById("verify-icon").textContent=state==="loading"?"🎄📸":"🎄🔎";
+ document.getElementById("verify-icon").textContent=CMTheme.words(state==="loading"?"🎄📸":"🎄🔎",CMTheme.current);
  checkingStep.classList.add('active');steps.forEach(el=>el.classList.remove('active'));
  verifyStatus.textContent=message;
 }
@@ -322,13 +330,14 @@ const reviewDialog=document.getElementById('review-dialog');
 let reviewScheduled=false,reviewClosing=false;
 const greetingDialog=document.getElementById('greeting-dialog');
 let greetingScheduled=false,greetingClosing=false;
-function scheduleGreeting(){
- if(greetingScheduled)return;
+async function scheduleGreeting(){
+ await CMTheme.ready;
+ if(!CMTheme.confirmed||CMTheme.current!=='natale'||greetingScheduled)return;
  greetingScheduled=true;
  function openWhenReady(){
   if(!steps[2].classList.contains('active'))return;
   if(reviewDialog.open||blueReminder.open||consentDialog.open||downloading){setTimeout(openWhenReady,250);return;}
-  if(!greetingDialog.open)greetingDialog.showModal();
+  if(CMTheme.confirmed&&CMTheme.current==='natale'&&!greetingDialog.open)greetingDialog.showModal();
  }
  setTimeout(openWhenReady,1000);
 }
