@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+
+<html lang="it">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#eaf3ee" name="theme-color"/>
+<title>Carlo.Mes • Pagamento in presenza</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#25453b;background:#e7f0e9}*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;padding:25px 16px;background:radial-gradient(ellipse at 20% 10%,#fff8eb 0,transparent 42%),radial-gradient(ellipse at 80% 90%,#c9e1d3 0,transparent 45%),#e9f2ec;overflow-x:hidden}button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid #d8a74b;outline-offset:4px}.scene{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}.ornament{position:absolute;opacity:.55;filter:drop-shadow(0 8px 10px #4b75551a);animation:float 9s ease-in-out infinite;user-select:none}.ornament:nth-child(1){top:9%;left:5%;font-size:56px}.ornament:nth-child(2){top:19%;right:6%;font-size:45px;animation-delay:-3s}.ornament:nth-child(3){bottom:9%;left:4%;font-size:57px;animation-delay:-5s}.ornament:nth-child(4){bottom:12%;right:5%;font-size:60px;animation-delay:-1s}.ornament:nth-child(5){top:54%;left:2%;font-size:28px;animation-delay:-4s}.ornament:nth-child(6){top:58%;right:3%;font-size:30px;animation-delay:-6s}.flake{position:absolute;top:-10%;color:#fff;font-size:22px;opacity:.75;animation:snow linear infinite}.flake:nth-of-type(7){left:12%;animation-duration:19s}.flake:nth-of-type(8){left:31%;animation-duration:24s;animation-delay:-8s}.flake:nth-of-type(9){left:55%;animation-duration:21s;animation-delay:-13s}.flake:nth-of-type(10){left:74%;animation-duration:26s;animation-delay:-4s}.flake:nth-of-type(11){left:92%;animation-duration:18s;animation-delay:-11s}@keyframes float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-15px) rotate(4deg)}}@keyframes snow{from{transform:translateY(-10vh) rotate(0)}to{transform:translateY(125vh) rotate(300deg)}}main{position:relative;z-index:1;width:min(100%,580px);background:#fffdf9ee;backdrop-filter:blur(12px);border:1px solid #fff;border-radius:28px;padding:clamp(24px,5vw,42px);text-align:center;box-shadow:0 24px 70px #2a5e4530}.brand{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:800;color:#b35c50}.step{display:none;animation:enter .35s ease-out}.step.active{display:block}@keyframes enter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}.hero{font-size:57px;margin:13px 0 4px;line-height:1.15}h1{font-family:Georgia,serif;font-size:clamp(29px,6vw,42px);line-height:1.16;margin:14px 0;color:#215943}p{line-height:1.65;color:#5c7468;margin:12px auto 22px;max-width:440px}.lead{font-size:17px}.pill{display:inline-block;border:1px solid #e3d9c8;background:#fff8e9;color:#8a6040;padding:8px 13px;border-radius:50px;font-size:12px;font-weight:700}.primary{width:100%;border:0;background:linear-gradient(125deg,#236448,#33835d);color:#fff;border-radius:15px;padding:16px 20px;font-size:16px;font-weight:750;box-shadow:0 8px 20px #2868492b;transition:transform .2s,filter .2s}.primary:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.06)}.primary:disabled{opacity:.52;cursor:wait}.secondary{width:100%;border:1px solid #bad2c2;background:#fff;color:#286c4c;border-radius:14px;padding:14px 20px;font-weight:700;margin-top:11px}.instruction{display:flex;gap:12px;text-align:left;align-items:flex-start;padding:15px 0;border-bottom:1px solid #e8eee8}.instruction:last-of-type{border-bottom:0}.num{display:grid;place-items:center;flex:0 0 33px;height:33px;border-radius:50%;background:#e6f2e9;color:#2c7150;font-weight:800}.instruction strong{display:block;color:#2e5947;margin:2px 0 4px}.instruction span{color:#65796f;font-size:14px;line-height:1.5}.instructions{margin:22px 0 26px}.note{font-size:13px;color:#8a7155;background:#fff6e6;border:1px solid #f0dfc2;border-radius:12px;padding:11px;margin:18px 0}.preview{width:100%;aspect-ratio:3/2;border:1px solid #dce8df;border-radius:17px;overflow:hidden;background:#eaf0eb;display:grid;place-items:center;margin:20px 0 16px;position:relative}.preview img{width:100%;height:100%;object-fit:contain;display:none}.preview .status{padding:20px;font-size:14px;color:#567568;line-height:1.6}.small{font-size:12px;color:#7c8d81;margin:13px auto 0}.footer{margin-top:24px;font-size:11px;letter-spacing:.06em;color:#8d9e91}.loading{display:inline-block;width:18px;height:18px;border:2px solid #c7dcd0;border-top-color:#35785a;border-radius:50%;animation:spin 1s linear infinite;vertical-align:middle;margin-right:8px}@keyframes spin{to{transform:rotate(360deg)}}@media(max-width:680px){.ornament:nth-child(1),.ornament:nth-child(3){left:-20px;opacity:.25}.ornament:nth-child(2),.ornament:nth-child(4){right:-20px;opacity:.25}main{padding:25px 20px;border-radius:23px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+.review-link{display:block;text-align:center;text-decoration:none;margin-top:24px}.review-link:hover{background:#f1f8f3}.review-link:focus-visible{outline:3px solid #d8a74b;outline-offset:4px}
+
+.consent{display:flex;gap:10px;align-items:flex-start;text-align:left;background:#eef5ef;border:1px solid #d5e5d8;border-radius:13px;padding:13px;margin:0 0 15px;font-size:13px;line-height:1.55;color:#425e4c}.consent input{flex:none;width:19px;height:19px;margin:2px 0;accent-color:#287b49}.consent a{color:#245db2;text-decoration:underline}.consent-dialog{width:min(90vw,390px);border:1px solid #d5e5d8;border-radius:23px;padding:26px;background:#fffdf9;color:#215943;text-align:center;box-shadow:0 18px 60px #163c3850}.consent-dialog::backdrop{background:#173c2c80;backdrop-filter:blur(3px)}.consent-dialog h2{font-family:Georgia,serif;font-size:26px;margin:10px 0}.consent-dialog p{font-size:14px;margin:12px 0 20px}.consent-dialog .hero{font-size:42px}.celebrate-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20}.payment-check{display:inline-grid;place-items:center;background:#e4f2e7;color:#287b49;border-radius:50%;width:30px;height:30px;font-size:20px;vertical-align:middle;margin-left:8px;animation:check-pop .65s ease-out both}@keyframes check-pop{0%{transform:scale(.2);opacity:0}70%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+/* Protezione dell’anteprima, senza bloccare lo scorrimento della pagina. */
+.preview,.preview img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none;touch-action:pan-y}
+.preview img{pointer-events:none}
+.preview::after{content:"";position:absolute;inset:0;z-index:2;background:transparent;pointer-events:auto}
+
+#checking .verification-box{background:#eef5ef;border:1px solid #d5e5d8;border-radius:17px;padding:18px;margin:20px 0;color:#426451}#checking .verification-box p{margin:8px auto 0;font-size:14px}#checking .verification-box strong{display:block;color:#215943}#checking[data-state="error"] .verification-box{background:#fff6e8;border-color:#edddc0}#checking .home-button{display:block;text-decoration:none;margin-top:16px}#checking .secondary[hidden]{display:none}.consent input:disabled{opacity:1;cursor:default}.consent-dialog[open]{animation:dialog-in .32s cubic-bezier(.2,.8,.2,1) both}.consent-dialog[open]::backdrop{animation:backdrop-in .32s ease both}.consent-dialog[open].closing{animation:dialog-out .26s ease both}.consent-dialog[open].closing::backdrop{animation:backdrop-out .26s ease both}.consent-dialog .secondary{margin-top:10px}@keyframes dialog-in{from{opacity:0;transform:translateY(12px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}@keyframes dialog-out{from{opacity:1;transform:scale(1)}to{opacity:0;transform:translateY(8px) scale(.96)}}@keyframes backdrop-in{from{opacity:0}to{opacity:1}}@keyframes backdrop-out{from{opacity:1}to{opacity:0}}
+
+.step.active{animation:soft-enter .48s ease both}.step.active.leaving{animation:soft-exit .22s ease both;pointer-events:none}@keyframes soft-enter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}@keyframes soft-exit{to{opacity:0;transform:translateY(-5px)}}
+.preview img{animation:soft-enter .45s ease both}.photo-id{font-size:12px;color:#65796f;margin:-3px 0 17px;overflow-wrap:anywhere}.download-success{background:#eaf5ec;border:1px solid #cce3d1;border-radius:15px;padding:16px;margin-top:15px;color:#215943;animation:soft-enter .45s ease both}.download-success strong{display:block;font-size:17px}.download-success p{font-size:13px;margin:7px 0 0}.download-success[hidden],.photo-id[hidden]{display:none}.download-success .success-tick{display:inline-grid;place-items:center;width:38px;height:38px;background:#d5eadb;border-radius:50%;font-size:25px;margin-bottom:8px;animation:check-pop .55s ease both}.primary .loading{border-color:#ffffff66;border-top-color:#fff}
+
+/* Promemoria del pulsante blu accanto al monitor. */
+.blue-reminder{width:min(92vw,420px);border:1px solid #d5e7db;border-radius:26px;padding:29px 26px;background:#fffdf9;color:#215943;text-align:center;box-shadow:0 24px 75px #153d2b50;max-height:calc(100dvh - 28px);overflow-y:auto}
+.blue-reminder::backdrop{background:#173f3080;backdrop-filter:blur(5px)}
+.blue-reminder[open]{animation:blue-reminder-in .43s cubic-bezier(.2,.8,.2,1) both}
+.blue-reminder[open]::backdrop{animation:backdrop-in .35s ease both}
+.blue-reminder[open].closing{animation:blue-reminder-out .25s ease both}
+.blue-reminder h2{font-family:Georgia,serif;font-size:clamp(23px,5vw,30px);margin:14px 0 8px;line-height:1.2}
+.blue-reminder p{font-size:15px;margin:12px auto 18px;line-height:1.65}
+.blue-reminder .blue-illustration{width:74px;height:74px;margin:0 auto 8px;display:grid;place-items:center;background:linear-gradient(145deg,#e6f4ff,#d6e9ff);border:1px solid #b2d8fa;border-radius:22px;font-size:36px}
+.blue-reminder .blue-button-word{font-weight:850;color:#1767bd}
+.blue-reminder .reminder-next{background:#f0f8f2;border:1px solid #dbeadf;border-radius:14px;padding:12px 14px;font-size:14px;color:#3f6550;line-height:1.6;margin-bottom:19px}
+@keyframes blue-reminder-in{from{opacity:0;transform:translateY(25px) scale(.91)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes blue-reminder-out{from{opacity:1;transform:translateY(0) scale(1)}to{opacity:0;transform:translateY(12px) scale(.95)}}
+@media(prefers-reduced-motion:reduce){.blue-reminder[open],.blue-reminder[open]::backdrop,.blue-reminder[open].closing{animation:none!important}}
+
+
+/* Guida al salvataggio e promemoria sempre disponibile. */
+.device-guide{margin:15px 0 0;text-align:left;background:#f4f8f4;border:1px solid #dce8df;border-radius:14px;padding:13px 15px;color:#425e4c;font-size:13px;line-height:1.55}
+.device-guide summary{font-weight:750;color:#286c4c;cursor:pointer}
+.device-guide p{font-size:13px;margin:9px 0 3px;color:#425e4c}
+.device-guide ol{padding-left:20px;margin:8px 0 2px}
+.device-guide li+li{margin-top:5px}
+.blue-reminder-reopen{display:block;width:100%;margin:0 0 15px;padding:11px 13px;background:#edf5ff;border:1px solid #c8dff8;color:#175ca4;border-radius:12px;font-size:13px;font-weight:750;text-align:center;transition:background .2s}
+.blue-reminder-reopen:hover{background:#e0efff}
+
+/* Guida al salvataggio sempre visibile. */
+.device-guide h2{font-family:inherit;font-size:14px;font-weight:800;line-height:1.45;color:#286c4c;margin:0 0 7px;text-align:left}
+.device-guide{margin:17px 0 0}
+.device-guide li{padding-left:2px}
+/* Invito alla recensione dopo l'avvio del download. */
+.review-dialog{width:min(92vw,420px);max-height:calc(100dvh - 28px);overflow-y:auto;border:1px solid #e8dfcb;border-radius:27px;padding:27px 24px 23px;background:radial-gradient(ellipse at 50% 0%,#fff5dc,transparent 58%),#fffdf9;color:#215943;text-align:center;box-shadow:0 24px 75px #153d2b50}
+.review-dialog::backdrop{background:#173f3080;backdrop-filter:blur(5px)}
+.review-dialog[open]{animation:dialog-in .38s cubic-bezier(.2,.8,.2,1) both}
+.review-dialog[open]::backdrop{animation:backdrop-in .38s ease both}
+.review-dialog[open].closing{animation:dialog-out .26s ease both}
+.review-dialog[open].closing::backdrop{animation:backdrop-out .26s ease both}
+.review-dialog .review-tick{width:63px;height:63px;margin:0 auto 13px;border-radius:50%;background:#e2f2e7;border:1px solid #cce5d2;color:#287a49;display:grid;place-items:center;font-size:33px;font-weight:800;animation:check-pop .6s .12s both}
+.review-dialog .review-stars{display:flex;justify-content:center;gap:4px;color:#b7882e;font-size:28px;line-height:1.2;margin:16px 0}
+.review-dialog .review-stars span{animation:review-star-in .5s both}
+.review-dialog .review-stars span:nth-child(2){animation-delay:.06s}.review-dialog .review-stars span:nth-child(3){animation-delay:.12s}.review-dialog .review-stars span:nth-child(4){animation-delay:.18s}.review-dialog .review-stars span:nth-child(5){animation-delay:.24s}
+@keyframes review-star-in{from{opacity:0;transform:translateY(7px) scale(.8)}to{opacity:1;transform:translateY(0) scale(1)}}
+.review-dialog h2{font-family:Georgia,serif;color:#215943;font-size:clamp(25px,6vw,32px);line-height:1.2;margin:10px 0}
+.review-dialog p{font-size:14px;line-height:1.6;margin:11px 0 14px}
+.review-dialog .review-cta{display:block;text-decoration:none;margin-top:8px}
+.review-dialog .review-later{display:block;border:0;background:transparent;color:#65796f;font:inherit;font-size:13px;font-weight:650;padding:11px 18px;margin:10px auto 0;border-radius:12px}
+.review-dialog .review-later:hover{background:#edf4ef;color:#215943}
+.review-dialog a:focus-visible{outline:3px solid #d8a74b;outline-offset:4px}
+
+/* Biglietto di auguri gratuito. */
+.greeting-link{display:block;text-decoration:none;margin-top:12px;color:#84612e;border-color:#e5d5b5;background:linear-gradient(120deg,#fffaf0,#fff5de)}
+.greeting-link:hover{background:#fff0d4}
+.greeting-dialog{background:radial-gradient(ellipse at 50% 0%,#ffedc5,transparent 58%),#fffdf9;border-color:#e4cfaa}
+.greeting-dialog .gift-icon{display:grid;place-items:center;width:75px;height:75px;margin:0 auto 15px;border-radius:22px;border:1px solid #e8cf99;background:#fff2d6;font-size:39px;animation:check-pop .6s .12s both}
+.greeting-dialog .gift-cta{background:linear-gradient(125deg,#986b2e,#b38a47);box-shadow:0 7px 20px #9f783b28;color:#fff}
+body.archive-purchase .blue-reminder-reopen,body.archive-purchase .consent,body.archive-purchase .review-link{display:none!important}
+</style>
+<style data-cm-theme>
+html:not([data-cm-theme-ready="yes"]) .greeting-link,html:not([data-cm-theme="natale"]) .greeting-link,html:not([data-cm-theme="natale"]) #daily-greeting{display:none!important}
+html[data-cm-theme="halloween"] body{background:radial-gradient(ellipse at 12% 0%,#fff5dd,transparent 48%),linear-gradient(145deg,#f7e0ca,#e5d7ed);background-attachment:fixed}
+html[data-cm-theme="halloween"] .ornament,html[data-cm-theme="halloween"] .orn{opacity:.68}
+html[data-cm-theme="halloween"] .flake{color:#8f5478}
+html[data-cm-theme="neutro"] body{background:radial-gradient(ellipse at 12% 0%,#fff,transparent 45%),linear-gradient(145deg,#edf5ff,#d6e5f3);background-attachment:fixed}
+html[data-cm-theme="neutro"] .flake{color:#8faece}
+@media print{html[data-cm-theme] body{background:#fff}}
+</style><script src="./photo-theme.js?v=1"></script><style>.external-form{display:grid;gap:12px;margin:18px 0}.external-form input{width:100%;border:1px solid #c9dfce;border-radius:12px;padding:14px;color:#25453b;font:inherit;text-align:center;letter-spacing:.13em;text-transform:uppercase;background:#fff}.external-form[hidden]{display:none}.method-badge{display:inline-block;margin:12px 0;padding:8px 14px;border:1px solid #d6e8d9;background:#eaf6ed;border-radius:99px;color:#276d43;font-weight:700;font-size:.9rem}</style></head>
+<body>
+<div aria-hidden="true" class="scene"><span class="ornament">🎄</span><span class="ornament">🦌</span><span class="ornament">⛄</span><span class="ornament">🎄</span><span class="ornament">❄️</span><span class="ornament">✨</span><span class="flake">❄</span><span class="flake">❄</span><span class="flake">❄</span><span class="flake">❄</span><span class="flake">❄</span></div>
+<main>
+<div class="brand">Carlo.Mes · Natale</div>
+<section class="step active" id="checking" data-state="loading"><div aria-hidden="true" class="hero" id="verify-icon">🎄📸</div><div class="pill">Servizio fotografico Carlo.Mes</div><h1>La tua foto di Natale</h1><div class="verification-box"><strong id="verify-heading">Verifica del pagamento</strong><p aria-live="polite" id="verify-status" role="status">Inserisci il codice ricevuto dopo il pagamento con POS SumUp o in contanti.</p></div><form id="external-form" class="external-form"><label for="external-code">Codice della tua fotografia</label><input id="external-code" type="text" maxlength="12" placeholder="ABCDE-12345" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="verify-status"><button class="primary" id="external-submit" type="submit">Conferma e continua →</button></form><button class="secondary" hidden id="verify-retry" type="button">↻ Riprova la verifica</button><a class="primary home-button" href="index.html">← Torna alla pagina iniziale</a></section><section aria-labelledby="title1" class="step" id="step1">
+<div aria-hidden="true" class="hero">🎁</div><div class="pill">Un ricordo speciale per te</div>
+<h1 id="title1">Grazie per il tuo pagamento!</h1><div class="method-badge" id="external-method" role="status"></div>
+<p class="lead">Grazie mille per aver acceso la magia del Natale con noi. ❤️</p>
+<p>Ogni sorriso rende questa esperienza ancora più speciale. Siamo felici che tu abbia scelto di portare a casa un piccolo ricordo di questa magia!</p>
+<button class="primary" id="continue" type="button">Continua   →</button>
+</section>
+<section aria-labelledby="title2" class="step" id="step2">
+<div aria-hidden="true" class="hero">✨</div><h1 id="title2">Il tuo ricordo ti aspetta!</h1>
+<p>Il pagamento è stato completato correttamente con il metodo che hai scelto. Ora manca soltanto un piccolo passo!</p>
+<div class="instructions">
+<div class="instruction"><div class="num">1</div><div><strong>Apri la tua fotografia</strong><span>Nella prossima pagina potrai vedere la tua foto ricordo di Natale.</span></div></div>
+<div class="instruction"><div class="num">2</div><div><strong>Scaricala sul telefono</strong><span><span id="device-instruction">Premi “Scarica la fotografia” per conservarla sul tuo dispositivo e utilizzarla esclusivamente per uso personale.</span></span></div></div>
+<div class="instruction"><div class="num">3</div><div><strong>Non aspettare troppo</strong><span>Il codice è valido per 30 minuti dalla conferma del pagamento.</span></div></div>
+</div>
+<div class="note">🎄 Un piccolo momento da conservare, un grande sorriso da ricordare.</div>
+<button class="primary" id="show-photo" type="button">Ottieni la mia foto   →</button>
+</section>
+<section aria-labelledby="title3" class="step" id="step3">
+<div aria-hidden="true" class="hero">📸</div><h1 id="title3">La tua foto di Natale</h1>
+<p>Ecco l’anteprima della tua fotografia! Scarica l’originale senza filigrana, senza pagare di nuovo. 🎄</p>
+<div class="preview"><div class="status" id="status" role="status">Sto preparando la tua fotografia…</div><img alt="Anteprima della tua foto di Natale" id="photo" draggable="false"/></div>
+<div class="photo-id" id="photo-id" hidden></div><button class="blue-reminder-reopen" id="blue-reminder-reopen" type="button">🔵 Ricordamelo: cosa devo fare con il pulsante blu?</button><label class="consent"><input type="checkbox" id="accept-terms"><span>Scaricando la fotografia, accetto i <a href="https://carlomes.shop/t" target="_blank" rel="noopener noreferrer">Termini e condizioni</a> e mi impegno a utilizzarla esclusivamente per uso personale, senza condividerla o distribuirla a terzi.</span></label>
+<button class="primary" disabled="" id="download" type="button">↓   Scarica la fotografia</button>
+<div class="download-success" id="download-success" role="status" hidden><span class="success-tick" aria-hidden="true">✓</span><strong>Download avviato!</strong><p id="device-success">Controlla i download del tuo dispositivo per ritrovare la fotografia.</p><p>Buon Natale da Carlo.Mes! 🎄</p></div><section class="device-guide" id="device-guide" aria-labelledby="device-title"><h2 id="device-title">Dove ritrovo la fotografia?</h2><p id="device-intro"></p><ol id="device-steps"></ol></section><a class="secondary review-link" href="https://carlomes.shop/r" target="_blank" rel="noopener noreferrer">⭐ Lascia una recensione</a><a class="secondary greeting-link" id="greeting-page-link" href="https://carlomes.shop/b" target="_blank" rel="noopener noreferrer">🎁 Apri il tuo biglietto di auguri</a>
+<p class="small">Se il collegamento temporaneo scade, il sistema proverà a rinnovarlo automaticamente per la stessa fotografia acquistata.</p>
+</section>
+<div class="footer">CARLO.MES · VIVI LA MAGIA DEL NATALE</div>
+</main>
+<dialog class="consent-dialog" id="consent-dialog" aria-labelledby="consent-title"><div class="hero" aria-hidden="true">🎄</div><h2 id="consent-title">Ci siamo quasi!</h2><p>Per scaricare il tuo ricordo di Natale, accetta i <a href="https://carlomes.shop/t" target="_blank" rel="noopener noreferrer">Termini e condizioni</a> e conferma che utilizzerai la fotografia esclusivamente per uso personale, senza distribuirla a terzi.</p><button class="primary" id="consent-ok" type="button">Accetto e scarico la fotografia</button><button class="secondary" id="consent-cancel" type="button">Non ora</button></dialog>
+
+<dialog class="blue-reminder" id="blue-reminder" aria-labelledby="blue-reminder-title" aria-describedby="blue-reminder-description">
+ <div class="blue-illustration" aria-hidden="true">🔵</div>
+ <div class="pill">Un ultimo piccolo passaggio</div>
+ <h2 id="blue-reminder-title">Ricordati del pulsante blu!</h2>
+ <p id="blue-reminder-description">Ora puoi premere <strong>di nuovo il <span class="blue-button-word">pulsante blu</span></strong> che trovi tra i pulsanti accanto al monitor.</p>
+ <div class="reminder-next">✅ Dopo averlo premuto, tocca <strong>“Fatto, l’ho premuto!”</strong> qui sotto e scarica la tua fotografia.</div>
+ <button class="primary" id="blue-reminder-done" type="button">Fatto, l’ho premuto! ✓</button>
+</dialog>
+
+<dialog class="review-dialog" id="review-dialog" aria-labelledby="review-title" aria-describedby="review-description">
+ <div class="review-tick" aria-hidden="true">✓</div>
+ <h2 id="review-title">Un ricordo di Natale tutto per te!</h2>
+ <p id="review-description">Il download della tua fotografia è stato avviato. Speriamo che questo piccolo ricordo ti faccia sorridere ogni volta che lo riguarderai!</p>
+ <div class="review-stars" aria-hidden="true"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+ <p>Ti è piaciuta l’esperienza? Raccontaci com’è andata: la tua opinione è importante per noi. 🎄</p>
+ <a class="primary review-cta" id="review-dialog-link" href="https://carlomes.shop/r" target="_blank" rel="noopener noreferrer">Lascia una recensione</a>
+ <button class="review-later" id="review-later" type="button">Non ora</button>
+</dialog>
+<dialog class="review-dialog greeting-dialog" id="greeting-dialog" aria-labelledby="greeting-title" aria-describedby="greeting-description">
+ <div class="gift-icon" aria-hidden="true">🎁</div>
+ <h2 id="greeting-title">Un ultimo pensiero per te</h2>
+ <p id="greeting-description">Prima di salutarci, abbiamo preparato un piccolo regalo: un biglietto di auguri natalizio da parte di Carlo.Mes. È tutto tuo, gratuitamente. Buon Natale!</p>
+ <a class="primary review-cta gift-cta" id="greeting-open" href="https://carlomes.shop/b" target="_blank" rel="noopener noreferrer">Apri il mio biglietto</a>
+ <button class="review-later" id="greeting-later" type="button">Non ora</button>
+</dialog>
+<script>
+'use strict';
+// Il download è autorizzato dal codice temporaneo emesso dalla dashboard dopo l'incasso.
+const API='https://jpctjrzvjljhouvpmptb.supabase.co/functions/v1/pagamento-esterno';
+const codeInput=document.getElementById('external-code');
+let externalCode=(new URLSearchParams(location.hash.slice(1)).get('codice')||'').replace(/[\s-]/g,'').toUpperCase();
+if(/^[A-F0-9]{10}$/.test(externalCode))codeInput.value=externalCode;
+const methodNames={sumup:'💳 Pagato con POS SumUp',cash:'💶 Pagato in contanti'};
+async function externalRequest(action){let r,j;try{r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,code:externalCode}),cache:'no-store'});j=await r.json();}catch{throw Error('Connessione non disponibile. Riprova.');}if(!r.ok||!j.success)throw Error(j.error||'Impossibile recuperare la fotografia.');return j;}
+const steps=[document.getElementById('step1'),document.getElementById('step2'),document.getElementById('step3')];
+const checkingStep=document.getElementById('checking');
+const verifyStatus=document.getElementById('verify-status');
+const verifyRetry=document.getElementById('verify-retry');
+const statusEl=document.getElementById('status');
+const img=document.getElementById('photo');
+const downloadBtn=document.getElementById('download');
+const preview=document.querySelector('.preview');
+
+/* Il promemoria compare soltanto quando il cliente raggiunge la pagina con la foto. */
+const blueReminder=document.getElementById('blue-reminder');
+let blueReminderShown=false,blueReminderTimer=null,blueReminderClosing=false;
+const reopenReminderBtn=document.getElementById('blue-reminder-reopen');
+reopenReminderBtn.addEventListener('click',()=>{
+ if(blueReminderTimer!==null){clearTimeout(blueReminderTimer);blueReminderTimer=null;}
+ blueReminderShown=true;
+ if(!blueReminder.open&&!blueReminderClosing)blueReminder.showModal();
+});
+function openBlueReminder(){
+ if(archivePurchase||blueReminderShown)return;
+ blueReminderShown=true;
+ blueReminderTimer=setTimeout(()=>{
+  blueReminderTimer=null;
+  if(steps[2].classList.contains('active')&&!blueReminder.open&&!document.getElementById('consent-dialog').open&&!document.getElementById('accept-terms').checked&&!document.getElementById('download').hasAttribute('aria-busy')&&document.getElementById('download-success').hidden)blueReminder.showModal();
+ },1050);
+}
+function closeBlueReminder(){
+ if(blueReminderClosing||!blueReminder.open)return;
+ blueReminderClosing=true;
+ blueReminder.classList.add('closing');
+ setTimeout(()=>{
+  blueReminder.close();blueReminder.classList.remove('closing');blueReminderClosing=false;
+  if(!downloadBtn.disabled)downloadBtn.focus();
+ },matchMedia('(prefers-reduced-motion: reduce)').matches?0:250);
+}
+document.getElementById('blue-reminder-done').addEventListener('click',closeBlueReminder);
+blueReminder.addEventListener('cancel',e=>{e.preventDefault();closeBlueReminder()});
+
+for(const event of ['contextmenu','dragstart','selectstart','copy']){
+ preview.addEventListener(event,e=>e.preventDefault());
+}
+// Istruzioni locali: nessun dato del dispositivo viene inviato al server.
+const ua=navigator.userAgent||'';
+const appleMobile=/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/i.test(ua)&&navigator.maxTouchPoints>1);
+const android=/Android/i.test(ua);
+const deviceHelp=appleMobile?{
+ title:'Dove ritrovo la fotografia? · iPhone e iPad',
+ intro:'Dopo aver premuto Scarica la fotografia:',
+ success:'Apri i download del browser oppure l’app File per ritrovare la fotografia.',
+ steps:['Apri i download del browser (in Safari, usa il pulsante dei download se presente).','In alternativa apri l’app File e cerca nella cartella Download, su iCloud Drive o sul dispositivo.','Per aggiungerla all’app Foto, apri il file, usa il menu di condivisione locale e scegli Salva immagine, se disponibile.']
+}:android?{
+ title:'Dove ritrovo la fotografia? · Android',
+ intro:'Dopo aver premuto Scarica la fotografia:',
+ success:'Controlla la cartella Download nell’app File del telefono.',
+ steps:['Apri la notifica di download completato oppure il menu Download del browser.','In alternativa apri l’app File o Gestione file, quindi Download.','La foto potrebbe comparire anche nella Galleria, in base al telefono.']
+}:{
+ title:'Dove ritrovo la fotografia? · Computer',
+ intro:'Dopo aver premuto Scarica la fotografia:',
+ success:'Apri i download del browser o la cartella di destinazione per ritrovare la fotografia.',
+ steps:['Apri il menu Download del browser.','In alternativa cerca nella cartella Download del computer o nella cartella che hai scelto.','Apri il file della fotografia per visualizzarlo.']
+};
+document.getElementById('device-instruction').textContent=appleMobile?'Premi “Scarica la fotografia” e cerca il file nei download del browser o nell’app File. La fotografia è per uso personale.':android?'Premi “Scarica la fotografia” e cerca il file nella cartella Download del telefono. La fotografia è per uso personale.':'Premi “Scarica la fotografia” e cerca il file nella cartella di download del computer. La fotografia è per uso personale.';
+document.getElementById('device-title').textContent=deviceHelp.title;
+document.getElementById('device-intro').textContent=deviceHelp.intro;
+document.getElementById('device-success').textContent=deviceHelp.success;
+for(const item of deviceHelp.steps){const li=document.createElement('li');li.textContent=item;document.getElementById('device-steps').append(li);}
+let verified=null,checking=false,requestNumber=0;let archivePurchase=false;
+const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+const acceptTerms=document.getElementById('accept-terms');
+const consentDialog=document.getElementById('consent-dialog');
+let closingConsent=false;
+function lockAcceptance(){acceptTerms.checked=true;acceptTerms.disabled=true;}
+acceptTerms.addEventListener('change',()=>{if(acceptTerms.checked)lockAcceptance();});
+function closeConsent(accepted){
+ if(closingConsent||!consentDialog.open)return;
+ closingConsent=true;
+ if(accepted)lockAcceptance();
+ consentDialog.classList.add('closing');
+ setTimeout(()=>{consentDialog.close();consentDialog.classList.remove('closing');closingConsent=false;if(!downloadBtn.disabled)downloadBtn.focus();},matchMedia('(prefers-reduced-motion: reduce)').matches?0:270);
+ if(accepted)downloadPhoto();
+}
+document.getElementById('consent-ok').addEventListener('click',()=>closeConsent(true));
+document.getElementById('consent-cancel').addEventListener('click',()=>closeConsent(false));
+consentDialog.addEventListener('cancel',e=>{e.preventDefault();closeConsent(false);});
+let celebrated=false;
+function celebrate(){
+ if(celebrated)return;celebrated=true;
+ const tick=document.createElement('span');tick.className='payment-check';tick.textContent='✓';tick.setAttribute('aria-hidden','true');document.querySelector('#step1 .hero').append(tick);
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const canvas=document.createElement('canvas');canvas.className='celebrate-canvas';canvas.setAttribute('aria-hidden','true');document.body.append(canvas);
+ const ctx=canvas.getContext('2d');if(!ctx){canvas.remove();return;}
+ const w=innerWidth,h=innerHeight,dpr=Math.min(devicePixelRatio||1,2);canvas.width=w*dpr;canvas.height=h*dpr;ctx.scale(dpr,dpr);
+ const colors=['#b93840','#328557','#d4ad45','#87b79a'];
+ const pieces=Array.from({length:110},()=>({x:Math.random()*w,y:-Math.random()*h*.6,v:100+Math.random()*240,dx:(Math.random()-.5)*100,r:Math.random()*6,s:4+Math.random()*7,c:colors[Math.floor(Math.random()*colors.length)]}));
+ const start=performance.now();let last=start;
+ function draw(now){const elapsed=now-start;if(elapsed>=4000){canvas.remove();return;}const dt=Math.min((now-last)/1000,.05);last=now;ctx.clearRect(0,0,w,h);ctx.globalAlpha=Math.min(1,(4000-elapsed)/650);for(const p of pieces){p.x+=p.dx*dt;p.y+=p.v*dt;p.r+=dt*4;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.fillRect(-p.s/2,-p.s/3,p.s,p.s*.65);ctx.restore();}requestAnimationFrame(draw);}
+ requestAnimationFrame(draw);
+}
+let transitioning=false;
+async function showStep(index){
+ if(transitioning)return;
+ transitioning=true;
+ const current=document.querySelector('.step.active');
+ if(current && !matchMedia('(prefers-reduced-motion: reduce)').matches){current.classList.add('leaving');await wait(220);current.classList.remove('leaving');}
+
+ checkingStep.classList.remove('active');
+ steps.forEach((el,i)=>el.classList.toggle('active',i===index));
+ window.scrollTo({top:0,behavior:'instant'});
+ if(index===0)celebrate();
+ transitioning=false;
+ if(index===2){showPhoto();openBlueReminder();}
+}
+function showVerification(message,state="error"){
+ checkingStep.dataset.state=state;
+ document.getElementById("verify-heading").textContent=state==="loading"?"Verifica del pagamento":state==="missing"?"Pagamento in presenza":"Codice da verificare";
+ document.getElementById("verify-icon").textContent=CMTheme.words(state==="loading"?"🎄📸":"🎄🔎",CMTheme.current);
+ checkingStep.classList.add('active');steps.forEach(el=>el.classList.remove('active'));
+ verifyStatus.textContent=message;
+}
+async function verifyPayment({showLoading=false}={}){
+ if(checking)return false;
+ checking=true;verifyRetry.hidden=true;
+ const form=document.getElementById('external-form'),submit=document.getElementById('external-submit');submit.disabled=true;
+ try{
+  if(!/^[A-F0-9]{10}$/.test(externalCode))throw Error('Inserisci il codice di 10 caratteri ricevuto dopo il pagamento.');
+  if(showLoading)showVerification('Sto recuperando la tua fotografia…','loading');
+  const data=await externalRequest('verify');
+  if(!data.preview_url||!methodNames[data.method])throw Error('Risposta non valida.');
+  verified=data;document.getElementById('external-method').textContent=methodNames[data.method];form.hidden=true;
+  return true;
+ }catch(error){if(showLoading){showVerification(error.message);form.hidden=false;verifyRetry.hidden=true;}else{statusEl.hidden=false;statusEl.textContent=error.message;}return false;}
+ finally{checking=false;submit.disabled=false;}
+}
+function loadImage(url){return new Promise((resolve,reject)=>{
+ img.onload=()=>resolve();img.onerror=()=>reject(new Error('Impossibile visualizzare la fotografia'));
+ img.src=url;
+});}
+async function showPhoto(){
+ const id=++requestNumber;
+ img.style.display='none';img.removeAttribute('src');
+ statusEl.hidden=false;statusEl.innerHTML='<span class="loading" aria-hidden="true"></span>Sto preparando la tua fotografia…';
+ downloadBtn.disabled=true;
+ try{
+  // Una nuova verifica restituisce un URL firmato aggiornato, per LA STESSA foto acquistata.
+  if(!verified || !verified.preview_url){
+   const ok=await verifyPayment();if(!ok)throw new Error('Verifica non riuscita. Ricarica questa pagina per riprovare.');
+  }
+  const url=verified.preview_url;
+  try{await loadImage(url);}catch{
+   verified=null;
+   if(!await verifyPayment())throw new Error('Impossibile recuperare la fotografia.');
+   await loadImage(verified.preview_url);
+  }
+  if(id!==requestNumber)return;
+  img.style.display='block';statusEl.hidden=true;downloadBtn.disabled=false;
+  const photoId=document.getElementById('photo-id');photoId.textContent=verified.photo_id?'ID fotografia: '+verified.photo_id:'';photoId.hidden=!verified.photo_id;
+ }catch(e){if(id===requestNumber){statusEl.hidden=false;statusEl.textContent=e.message+' Riprova o ricarica questa pagina.';}}
+
+}
+document.getElementById('continue').addEventListener('click',()=>showStep(1));
+document.getElementById('show-photo').addEventListener('click',()=>showStep(2));
+verifyRetry.addEventListener('click',async()=>{if(await verifyPayment({showLoading:true}))showStep(0);});
+let downloading=false;
+const downloadSuccess=document.getElementById('download-success');
+const reviewDialog=document.getElementById('review-dialog');
+let reviewScheduled=false,reviewClosing=false;
+const greetingDialog=document.getElementById('greeting-dialog');
+let greetingScheduled=false,greetingClosing=false;
+async function scheduleGreeting(){
+ await CMTheme.ready;
+ if(!CMTheme.confirmed||CMTheme.current!=='natale'||greetingScheduled)return;
+ greetingScheduled=true;
+ function openWhenReady(){
+  if(!steps[2].classList.contains('active'))return;
+  if(reviewDialog.open||blueReminder.open||consentDialog.open||downloading){setTimeout(openWhenReady,250);return;}
+  if(CMTheme.confirmed&&CMTheme.current==='natale'&&!greetingDialog.open)greetingDialog.showModal();
+ }
+ setTimeout(openWhenReady,1000);
+}
+function closeGreeting(){
+ if(greetingClosing||!greetingDialog.open)return;
+ greetingClosing=true;greetingDialog.classList.add('closing');
+ setTimeout(()=>{
+  greetingDialog.close();greetingDialog.classList.remove('closing');greetingClosing=false;
+  if(!downloadBtn.disabled)downloadBtn.focus({preventScroll:true});
+ },matchMedia('(prefers-reduced-motion: reduce)').matches?0:270);
+}
+document.getElementById('greeting-later').addEventListener('click',closeGreeting);
+document.getElementById('greeting-open').addEventListener('click',closeGreeting);
+greetingDialog.addEventListener('cancel',e=>{e.preventDefault();closeGreeting();});
+function scheduleReview(){
+ if(reviewScheduled)return;
+ reviewScheduled=true;
+ function openWhenReady(){
+  if(!steps[2].classList.contains('active'))return;
+  if(blueReminder.open||consentDialog.open||downloading){setTimeout(openWhenReady,250);return;}
+  if(!reviewDialog.open)reviewDialog.showModal();
+ }
+ setTimeout(openWhenReady,2000);
+}
+function closeReview(){
+ if(reviewClosing||!reviewDialog.open)return;
+ reviewClosing=true;reviewDialog.classList.add('closing');
+ setTimeout(()=>{
+  reviewDialog.close();reviewDialog.classList.remove('closing');reviewClosing=false;
+  scheduleGreeting();
+  if(!downloadBtn.disabled)downloadBtn.focus({preventScroll:true});
+ },matchMedia('(prefers-reduced-motion: reduce)').matches?0:270);
+}
+document.getElementById('review-later').addEventListener('click',closeReview);
+document.getElementById('review-dialog-link').addEventListener('click',closeReview);
+reviewDialog.addEventListener('cancel',e=>{e.preventDefault();closeReview();});
+async function downloadPhoto(){
+ if(downloading||!verified)return;
+ if(!archivePurchase&&!acceptTerms.checked){consentDialog.showModal();return;}
+ downloading=true;downloadSuccess.hidden=true;downloadBtn.disabled=true;downloadBtn.setAttribute('aria-busy','true');downloadBtn.innerHTML='<span class="loading" aria-hidden="true"></span>Preparo il download…';
+ try{
+  const grant=await externalRequest('download');
+  const response=await fetch(grant.download_url,{cache:'no-store'});
+  if(!response.ok)throw Error('Il collegamento della foto non è disponibile.');
+  const blob=await response.blob();
+  await externalRequest('complete');
+  const url=URL.createObjectURL(blob);
+  const link=document.createElement('a');link.href=url;
+  link.download=verified.photo_id||'Foto_Magica.jpg';
+  document.body.appendChild(link);link.click();link.remove();
+  statusEl.hidden=true;downloadSuccess.hidden=false;
+  if(archivePurchase)scheduleGreeting();else scheduleReview();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+ }catch(error){statusEl.hidden=false;statusEl.textContent=error.message+' Riprova o ricarica questa pagina.';}
+ finally{downloading=false;downloadBtn.removeAttribute('aria-busy');downloadBtn.disabled=false;downloadBtn.innerHTML='↓ &nbsp; Scarica la fotografia';}
+}
+downloadBtn.addEventListener('click',downloadPhoto);
+document.getElementById('external-form').addEventListener('submit',async e=>{e.preventDefault();externalCode=codeInput.value.replace(/[\s-]/g,'').toUpperCase();if(await verifyPayment({showLoading:true}))showStep(0);});
+if(/^[A-F0-9]{10}$/.test(externalCode))verifyPayment({showLoading:true}).then(ok=>{if(ok)showStep(0);});
+else{showVerification('Inserisci il codice ricevuto dopo il pagamento con POS SumUp o in contanti.','missing');document.getElementById('verify-heading').textContent='Pagamento in presenza';verifyRetry.hidden=true;}
+</script>
+</body>
+</html>
