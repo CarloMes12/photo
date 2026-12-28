@@ -7,6 +7,10 @@ const labels={natale:'Natale',neutro:'Neutro',halloween:'Halloween'};
 let theme='natale',confirmed=false,revision=0,originals=null;
 const domReady=new Promise(resolve=>{if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',resolve,{once:true});else resolve();});
 document.documentElement.dataset.cmTheme='natale';
+function photoName(name,t=theme){
+ return String(name||'').replace(/^foto_(?:natale_|halloween_|neutro_)?(\d{3,12})(\.(?:jpg|jpeg|png|webp))$/i,(_,n,ext)=>'foto_'+(t==='halloween'?'Halloween_':t==='natale'?'natale_':'')+n+ext);
+}
+const channel=typeof BroadcastChannel==='function'?new BroadcastChannel('cm-photo-theme'):null;
 function words(s,t){
  if(t==='natale')return s;
  const h=t==='halloween', event=h?'Halloween':'questa esperienza';
@@ -51,7 +55,10 @@ function capture(){
 }
 function apply(t,verified=true){
  if(!modes.includes(t))return;
+ const changed=t!==theme||verified!==confirmed;
  theme=t;confirmed=verified;revision++;
+ if(!changed)return;
+ if(verified)channel?.postMessage({theme:t});
  document.documentElement.dataset.cmTheme=t;
  document.documentElement.dataset.cmThemeReady=verified?'yes':'no';
  domReady.then(()=>{
@@ -71,10 +78,14 @@ async function refresh(){
  try{
  const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),8000);
  let data;try{const r=await fetch(API,{cache:'no-store',signal:controller.signal});data=await r.json();if(!r.ok||!data.success||!modes.includes(data.theme))throw Error('Tema non disponibile');}finally{clearTimeout(timeout);}
- if(started===revision)apply(data.theme,true);
+ if(started===revision&&(!confirmed||theme!==data.theme))apply(data.theme,true);
  return confirmed?theme:null;
  }catch{return confirmed?theme:null;}
 }
+if(channel)channel.onmessage=()=>{refresh();};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});
+window.addEventListener('focus',()=>refresh());
+setInterval(()=>{if(!document.hidden)refresh();},10000);
 const ready=refresh();
-window.CMTheme={ready,refresh,apply,words,labels,get current(){return theme},get confirmed(){return confirmed}};
+window.CMTheme={ready,refresh,apply,photoName,words,labels,get current(){return theme},get confirmed(){return confirmed}};
 })();
