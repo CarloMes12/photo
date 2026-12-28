@@ -123,6 +123,11 @@ body{background:radial-gradient(ellipse at 12% 0%,#fff 0%,transparent 47%),radia
 .card[data-theme=blue] .divider{color:#7099ad}
 .card[data-theme=blue] .divider::before,.card[data-theme=blue] .divider::after{background:linear-gradient(90deg,transparent,#a2c6d9)}
 </style>
+<style data-cm-theme id="cm-hide-scrollbar">
+/* Nasconde soltanto le barre: lo scorrimento rimane attivo. */
+html, body, dialog { scrollbar-width: none !important; -ms-overflow-style: none; }
+html::-webkit-scrollbar, body::-webkit-scrollbar, dialog::-webkit-scrollbar { display: none !important; width: 0 !important; height: 0 !important; }
+</style>
 </head>
 <body>
 <div class="gift-scene" aria-hidden="true"><span class="gift-ornament">🎄</span><span class="gift-ornament">🦌</span><span class="gift-ornament">⛄</span><span class="gift-ornament">🎅</span><span class="gift-ornament">❄️</span><span class="gift-ornament">✨</span></div><div class="glow" aria-hidden="true"></div><div class="snow" id="snow" aria-hidden="true"></div>
