@@ -24,7 +24,7 @@ html[data-cm-theme="halloween"] .flake{color:#8f5478}
 html[data-cm-theme="neutro"] body{background:radial-gradient(ellipse at 12% 0%,#fff,transparent 45%),linear-gradient(145deg,#edf5ff,#d6e5f3);background-attachment:fixed}
 html[data-cm-theme="neutro"] .flake{color:#8faece}
 @media print{html[data-cm-theme] body{background:#fff}}
-</style><script src="./photo-theme.js?v=3"></script><style data-cm-theme id="cm-hide-scrollbar">
+</style><script src="./photo-theme.js?v=4"></script><style data-cm-theme id="cm-hide-scrollbar">
 /* Nasconde soltanto le barre: lo scorrimento rimane attivo. */
 html, body, dialog { scrollbar-width: none !important; -ms-overflow-style: none; }
 html::-webkit-scrollbar, body::-webkit-scrollbar, dialog::-webkit-scrollbar { display: none !important; width: 0 !important; height: 0 !important; }
@@ -43,7 +43,7 @@ html::-webkit-scrollbar, body::-webkit-scrollbar, dialog::-webkit-scrollbar { di
 'use strict';
 const API='https://jpctjrzvjljhouvpmptb.supabase.co/functions/v1/recensioni-natale';
 const $=id=>document.getElementById(id);
-let rating=5,reviewTheme=null;$('send').disabled=true;
+let rating=5,reviewTheme=null,reviewLoadId=0,publishing=false;$('send').disabled=true;
 const bad=['cazzo','cazzi','cazzata','merda','merdoso','vaffanculo','fanculo','stronzo','stronza','stronzi','stronze','puttana','puttane','troia','troie','bastardo','bastarda','coglione','coglioni','porco dio','dio cane','figlio di puttana','idiota','imbecille','deficiente','cretino','cretina','stupido','stupida','fuck','fucking','shit','bitch','asshole','nigger','faggot'];
 function normalize(s){return s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[@4]/g,'a').replace(/0/g,'o').replace(/[1!|]/g,'i').replace(/3/g,'e').replace(/[$5]/g,'s').replace(/[^a-z0-9]+/g,' ')}
 function blocked(s){const words=' '+normalize(s).replace(/\s+/g,' ').trim()+' ',compact=words.replace(/\s/g,'');return bad.some(term=>{const t=normalize(term).trim();return words.includes(' '+t+' ')||(t.length>=5&&compact.includes(t.replace(/\s/g,'')))});}
@@ -66,10 +66,12 @@ async function apiRequest(options={}){
  return j;
 }
 async function load(){
- const board=$('board');reviewTheme=null;$('send').disabled=true;board.textContent='Caricamento recensioni…';
+ const id=++reviewLoadId,started=CMTheme.revision;const board=$('board');reviewTheme=null;$('send').disabled=true;board.textContent='Caricamento recensioni…';
  try{
   const j=await apiRequest();
-  if(!['natale','neutro','halloween'].includes(j.theme))throw Error('Tema non disponibile. Riprova.');reviewTheme=j.theme;CMTheme.apply(j.theme);$('send').disabled=false;
+  if(id!==reviewLoadId)return;
+  if(CMTheme.revision!==started&&j.theme!==CMTheme.current){return load();}
+  if(!['natale','neutro','halloween'].includes(j.theme))throw Error('Tema non disponibile. Riprova.');reviewTheme=j.theme;CMTheme.apply(j.theme);$('send').disabled=publishing;
   if(!Array.isArray(j.recensioni))throw Error('Risposta incompleta: manca la lista recensioni.');
   board.replaceChildren();
   if(!j.recensioni.length){board.textContent='Nessuna recensione presente. Sii il primo a lasciarne una!';return;}
@@ -84,10 +86,11 @@ async function load(){
    const d=document.createElement('span');d.className='muted';d.textContent=new Date(item.created_at).toLocaleDateString('it-IT');
    box.append(header,p,d);board.append(box);
   }
- }catch(e){board.textContent='Impossibile leggere le recensioni: '+e.message;}
+ }catch(e){if(id===reviewLoadId)board.textContent='Impossibile leggere le recensioni: '+e.message;}
 }
+document.addEventListener('cm-theme-change',()=>{if(reviewTheme!==CMTheme.current)load();});
 $('refresh').addEventListener('click',load);
-$('form').addEventListener('submit',async e=>{e.preventDefault();if(!reviewTheme){status('Attendi il caricamento del tema e riprova.',true);return;}const nome=$('nome').value.trim().replace(/\s+/g,' '),messaggio=$('messaggio').value.trim().replace(/\s+/g,' ');if(nome.length<2||nome.length>40||messaggio.length<50||messaggio.length>500){status('Inserisci un nome valido e una recensione tra 50 e 500 caratteri.',true);return;}if(blocked(nome)||blocked(messaggio)){status('Questa recensione non può essere pubblicata. Modifica il testo e riprova.',true);return;}const btn=$('send');btn.disabled=true;status('Pubblicazione in corso…');try{await apiRequest({method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'publish',nome,stelle:rating,messaggio,theme:reviewTheme})});$('form').reset();rating=5;updateStars();$('count').textContent='0 / 500';status('Grazie! La tua recensione è stata pubblicata.');await load();}catch(err){status(err.message||'Errore di rete',true)}finally{btn.disabled=!reviewTheme}});
+$('form').addEventListener('submit',async e=>{e.preventDefault();if(publishing)return;if(!reviewTheme){status('Attendi il caricamento del tema e riprova.',true);return;}const nome=$('nome').value.trim().replace(/\s+/g,' '),messaggio=$('messaggio').value.trim().replace(/\s+/g,' ');if(nome.length<2||nome.length>40||messaggio.length<50||messaggio.length>500){status('Inserisci un nome valido e una recensione tra 50 e 500 caratteri.',true);return;}if(blocked(nome)||blocked(messaggio)){status('Questa recensione non può essere pubblicata. Modifica il testo e riprova.',true);return;}const btn=$('send');publishing=true;btn.disabled=true;status('Pubblicazione in corso…');try{await apiRequest({method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'publish',nome,stelle:rating,messaggio,theme:reviewTheme})});$('form').reset();rating=5;updateStars();$('count').textContent='0 / 500';status('Grazie! La tua recensione è stata pubblicata.');await load();}catch(err){status(err.message||'Errore di rete',true)}finally{publishing=false;btn.disabled=!reviewTheme}});
 load();
 
 </script>

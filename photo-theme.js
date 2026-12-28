@@ -56,8 +56,9 @@ function capture(){
 function apply(t,verified=true){
  if(!modes.includes(t))return;
  const changed=t!==theme||verified!==confirmed;
- theme=t;confirmed=verified;revision++;
+ theme=t;confirmed=verified;
  if(!changed)return;
+ revision++;
  if(verified)channel?.postMessage({theme:t});
  document.documentElement.dataset.cmTheme=t;
  document.documentElement.dataset.cmThemeReady=verified?'yes':'no';
@@ -73,7 +74,8 @@ function apply(t,verified=true){
  document.dispatchEvent(new CustomEvent('cm-theme-change',{detail:{theme:current,confirmed}}));
  });
 }
-async function refresh(){
+let refreshInFlight=null;
+async function fetchTheme(){
  const started=revision;
  try{
  const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),8000);
@@ -82,10 +84,16 @@ async function refresh(){
  return confirmed?theme:null;
  }catch{return confirmed?theme:null;}
 }
+function refresh(){
+ if(refreshInFlight)return refreshInFlight;
+ refreshInFlight=fetchTheme().finally(()=>{refreshInFlight=null;});
+ return refreshInFlight;
+}
 if(channel)channel.onmessage=()=>{refresh();};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});
 window.addEventListener('focus',()=>refresh());
-setInterval(()=>{if(!document.hidden)refresh();},10000);
+// Sincronizzazione tra dispositivi: una sola richiesta in corso, ogni secondo.
+setInterval(refresh,1000);
 const ready=refresh();
-window.CMTheme={ready,refresh,apply,photoName,words,labels,get current(){return theme},get confirmed(){return confirmed}};
+window.CMTheme={ready,refresh,apply,photoName,words,labels,get revision(){return revision},get current(){return theme},get confirmed(){return confirmed}};
 })();
