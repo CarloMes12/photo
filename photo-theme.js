@@ -8,7 +8,7 @@ let theme='natale',confirmed=false,revision=0,originals=null;
 const domReady=new Promise(resolve=>{if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',resolve,{once:true});else resolve();});
 document.documentElement.dataset.cmTheme='natale';
 function photoName(name,t=theme){
- return String(name||'').replace(/^foto_(?:natale_|halloween_|neutro_)?(\d{3,12})(\.(?:jpg|jpeg|png|webp))$/i,(_,n,ext)=>'foto_'+(t==='halloween'?'Halloween_':t==='natale'?'natale_':'')+n+ext);
+ return String(name||'').replace(/^foto_(?:natale_|halloween_|neutro_)?(\d{3,12})(\.(?:jpg|jpeg|png|webp))$/i,(_,n,ext)=>'foto_'+(t==='halloween'?'halloween_':t==='natale'?'natale_':'')+n+ext);
 }
 const channel=typeof BroadcastChannel==='function'?new BroadcastChannel('cm-photo-theme'):null;
 function words(s,t){
